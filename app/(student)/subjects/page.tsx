@@ -12,8 +12,9 @@ import { daysBetween, formatDay } from "@/lib/dates";
 import { useSettings } from "@/lib/settings";
 import { useTable } from "@/lib/store";
 import { useToday } from "@/lib/useToday";
+import { whenReady } from "@/components/ready";
 
-export default function SubjectsPage() {
+function SubjectsPage() {
   const s = useSettings();
   const today = useToday();
   const stored = useTable("chapters");
@@ -61,3 +62,5 @@ export default function SubjectsPage() {
     </>
   );
 }
+
+export default whenReady(SubjectsPage);

@@ -15,6 +15,7 @@ import { useTable } from "@/lib/store";
 import { MIN, clock } from "@/lib/timer";
 import type { ClatSkills, PaperAttempt } from "@/lib/types";
 import { useTimer, useWakeLock } from "@/lib/useTimer";
+import { whenReady } from "@/components/ready";
 
 const STATUS_TEXT = { todo: "To do", attempted: "Attempted", checked: "Checked" } as const;
 
@@ -392,10 +393,12 @@ function PapersInner() {
   );
 }
 
-export default function PapersPage() {
+function PapersPage() {
   return (
     <Suspense fallback={null}>
       <PapersInner />
     </Suspense>
   );
 }
+
+export default whenReady(PapersPage);

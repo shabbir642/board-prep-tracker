@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/Icon";
+import { whenReady } from "@/components/ready";
 import { Button, Card, Chip, EmptyState, PageTitle, ProgressRing, inputClass } from "@/components/ui";
 import { BOOKS, CHAPTERS, NUMERICAL_TOPICS, WRITING_FORMATS, chaptersOf, ncertLink, shortTitle, type ChapterSeed } from "@/data/chapters";
 import { clatLinkFor } from "@/data/clatLinks";
@@ -280,7 +281,7 @@ function EconomicsPractice() {
   );
 }
 
-export function SubjectView({ id }: { id: SubjectId }) {
+function SubjectScreen({ id }: { id: SubjectId }) {
   const subject = subjectById(id);
   const s = useSettings();
   const today = useToday();
@@ -388,3 +389,5 @@ export function SubjectView({ id }: { id: SubjectId }) {
     </>
   );
 }
+
+export const SubjectView = whenReady(SubjectScreen);

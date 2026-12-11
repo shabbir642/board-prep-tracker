@@ -32,9 +32,16 @@ export function Gate({ children }: { children: React.ReactNode }) {
     if (ready) applyTheme(s.theme);
   }, [ready, s.theme]);
 
+  const show = ready && s.onboarded;
+
+  // Links such as /settings#dates land before her data is on screen, so scroll once it is.
+  useEffect(() => {
+    if (!show || !window.location.hash) return;
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }, [show, pathname]);
+
   // The page is always rendered (hidden until her data is loaded) so routes prerender fully and
   // navigation between them stays instant.
-  const show = ready && s.onboarded;
   return (
     <>
       {!show && (

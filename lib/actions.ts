@@ -3,12 +3,14 @@
 // Everything she can do, in one place. Each action updates the store, then rebuilds the plan so
 // Today always reflects what is actually left.
 
-import { CHAPTERS, chapterById } from "@/data/chapters";
+import { CHAPTERS, chapterById, shortTitle } from "@/data/chapters";
 import { CLAT_CHAPTER_IDS } from "@/data/clatLinks";
-import type { SubjectId } from "@/data/subjects";
+import { subjectById, type SubjectId } from "@/data/subjects";
 import { addDays, istDay, weekStart, type Day } from "./dates";
 import { baseId, generatePlan, phaseOf, reflow, type HistoryTask, type PendingTest, type PlanConfig, type PlanInput, type PlanWarning } from "./planner";
 import { getSettings, setSetting } from "./settings";
+import type { WeekInput } from "./stats";
+import { computeStreak } from "./streak";
 import { all, dropLocal, get, localGet, localSet, put, putMany } from "./store";
 import { STATUS_ORDER, type ChapterProgress, type ChapterStatus, type DayLog, type PlanTask, type SkipReason } from "./types";
 
@@ -143,7 +145,9 @@ function writeDayLog(day: Day, tasks: PlanTask[], extra: Partial<DayLog> = {}): 
     if (t.status === "done") addMin(t.subject, t.minutesSpent ?? t.minutes);
     if (t.status === "partial") addMin(t.subject, t.minutesSpent ?? Math.round(t.minutes / 2));
   }
-  for (const f of all("focus")) if (f.date === day && !f.taskId) addMin(f.subject, f.minutes);
+  // Focus time on a task that is finished is already counted through the task itself.
+  const settled = new Set(tasks.filter((t) => t.status === "done" || t.status === "partial").map((t) => t.id));
+  for (const f of all("focus")) if (f.date === day && !(f.taskId && settled.has(f.taskId))) addMin(f.subject, f.minutes);
   const cur = get("dayLogs", day);
   const next: DayLog = {
     id: day,
@@ -250,7 +254,8 @@ export function bumpChecklist(kind: "writing" | "reading" | "numericals", key: s
 export function completeTask(id: string, minutesSpent?: number): void {
   const t = get("tasks", id);
   if (!t) return;
-  put("tasks", { ...t, status: "done", doneAt: Date.now(), minutesSpent: minutesSpent ?? t.minutesSpent, skipReason: undefined });
+  const timed = focusMinutesFor(id);
+  put("tasks", { ...t, status: "done", doneAt: Date.now(), minutesSpent: minutesSpent ?? t.minutesSpent ?? (timed || undefined), skipReason: undefined });
   applyCompletion(t);
   replan();
 }
@@ -258,7 +263,7 @@ export function completeTask(id: string, minutesSpent?: number): void {
 export function partialTask(id: string, minutesSpent?: number): void {
   const t = get("tasks", id);
   if (!t) return;
-  put("tasks", { ...t, status: "partial", doneAt: Date.now(), minutesSpent: minutesSpent ?? Math.round(t.minutes / 2), skipReason: undefined });
+  put("tasks", { ...t, status: "partial", doneAt: Date.now(), minutesSpent: minutesSpent ?? (focusMinutesFor(id) || Math.round(t.minutes / 2)), skipReason: undefined });
   replan();
 }
 
@@ -392,4 +397,60 @@ export function logPaper(a: PaperLog): void {
 export function removePaperLog(paperId: string): void {
   if (get("papers", paperId)) put("papers", { ...get("papers", paperId)!, deleted: true });
   replan();
+}
+
+// ---------- focus timer ----------
+
+/** Minutes of focus-timer time logged against a task. */
+export function focusMinutesFor(taskId: string): number {
+  return all("focus").filter((f) => f.taskId === taskId).reduce((n, f) => n + f.minutes, 0);
+}
+
+export function logFocus(minutes: number, startedAt: number, taskId?: string, subject?: SubjectId): void {
+  if (minutes < 1) return;
+  const task = taskId ? get("tasks", taskId) : undefined;
+  put("focus", { id: uid(), updatedAt: 0, date: today(), taskId, subject: task?.subject ?? subject, minutes: Math.round(minutes), startedAt });
+  writeDayLog(today(), all("tasks"));
+}
+
+// ---------- weekly review ----------
+
+export function weekInput(ws: Day, day: Day = today()): WeekInput {
+  const s = getSettings();
+  const since = s.planStart;
+  return {
+    weekStart: ws,
+    today: day,
+    since,
+    dayLogs: all("dayLogs"),
+    tasks: all("tasks").filter((t) => t.status !== "todo"),
+    papers: all("papers"),
+    chapters: CHAPTERS,
+    progress: progressOf,
+    baseline: s.baseline,
+    examDates: s.examDates,
+    targetMinutesPerDay: Math.round(s.hoursPerDay * 60),
+    targets: s.targets,
+    openWeakFixes: all("weakFixes").filter((w) => !w.done).map((w) => w.chapterId),
+    streak: computeStreak(studiedDays(), day, since).current,
+    clatChapterIds: CLAT_CHAPTER_IDS,
+    subjectName: (id) => subjectById(id).name,
+    chapterName: (id) => {
+      const c = chapterById(id);
+      return c ? shortTitle(c) : id;
+    },
+  };
+}
+
+export function saveWeeklyReview(ws: Day, patch: { sundayNote?: string; done?: boolean }): void {
+  const cur = get("reviews", ws);
+  put("reviews", { id: ws, updatedAt: 0, weekStart: ws, answer: "", sundayNote: cur?.sundayNote ?? "", done: cur?.done ?? false, ...patch });
+}
+
+/** Her answer to the weekly question is a reflection, shared only if she ticks the box. */
+export function saveReviewAnswer(ws: Day, text: string, shared: boolean): void {
+  const id = `review:${ws}`;
+  const cur = get("reflections", id);
+  if (text.trim()) put("reflections", { id, updatedAt: 0, date: addDays(ws, 6), kind: "weekly_review", text: text.trim(), shared });
+  else if (cur) put("reflections", { ...cur, deleted: true });
 }

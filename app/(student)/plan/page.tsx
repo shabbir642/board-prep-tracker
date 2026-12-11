@@ -13,6 +13,7 @@ import { useTable } from "@/lib/store";
 import type { PlanTask } from "@/lib/types";
 import { useToday } from "@/lib/useToday";
 import { minutesLabel, taskLine, titleOf } from "@/lib/view";
+import { whenReady } from "@/components/ready";
 
 const PHASE_TINT: Record<Phase, string> = {
   A: "var(--polsci-bg)",
@@ -61,7 +62,7 @@ function DayList({ day, tasks, today }: { day: Day; tasks: PlanTask[]; today: Da
   );
 }
 
-export default function PlanPage() {
+function PlanPage() {
   const today = useToday();
   const s = useSettings();
   const tasks = useTable("tasks");
@@ -258,3 +259,5 @@ export default function PlanPage() {
     </>
   );
 }
+
+export default whenReady(PlanPage);

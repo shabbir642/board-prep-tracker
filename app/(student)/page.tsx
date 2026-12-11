@@ -16,10 +16,11 @@ import { computeStreak, missedRun } from "@/lib/streak";
 import { localSet, useLocal, useTable } from "@/lib/store";
 import { useToday } from "@/lib/useToday";
 import { minutesLabel, plural } from "@/lib/view";
+import { whenReady } from "@/components/ready";
 
 const NO_WARNINGS: PlanWarning[] = [];
 
-export default function TodayPage() {
+function TodayPage() {
   const day = useToday();
   const s = useSettings();
   const tasks = useTable("tasks");
@@ -351,3 +352,5 @@ function Countdowns(p: {
     </Card>
   );
 }
+
+export default whenReady(TodayPage);
