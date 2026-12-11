@@ -25,19 +25,19 @@ export interface Book {
 
 export const NCERT_HOME = "https://ncert.nic.in/textbook.php";
 
-// Book landing pages. Filled from a link check; anything unverified stays on the NCERT textbook home.
+// Book landing pages on ncert.nic.in, each checked to load (HTTP 200) on 11 Dec 2026.
 export const BOOKS: Record<BookId, Book> = {
-  his1: { id: "his1", title: "Themes in Indian History – Part I", page: NCERT_HOME },
-  his2: { id: "his2", title: "Themes in Indian History – Part II", page: NCERT_HOME },
-  his3: { id: "his3", title: "Themes in Indian History – Part III", page: NCERT_HOME },
-  geo1: { id: "geo1", title: "Fundamentals of Human Geography", page: NCERT_HOME },
-  geo2: { id: "geo2", title: "India: People and Economy", page: NCERT_HOME },
-  pol1: { id: "pol1", title: "Contemporary World Politics", page: NCERT_HOME },
-  pol2: { id: "pol2", title: "Politics in India since Independence", page: NCERT_HOME },
-  eco1: { id: "eco1", title: "Introductory Macroeconomics", page: NCERT_HOME },
-  eco2: { id: "eco2", title: "Indian Economic Development", page: NCERT_HOME },
-  flamingo: { id: "flamingo", title: "Flamingo", page: NCERT_HOME },
-  vistas: { id: "vistas", title: "Vistas", page: NCERT_HOME },
+  his1: { id: "his1", title: "Themes in Indian History – Part I", page: "https://ncert.nic.in/textbook.php?lehs1=0-4" },
+  his2: { id: "his2", title: "Themes in Indian History – Part II", page: "https://ncert.nic.in/textbook.php?lehs2=0-4" },
+  his3: { id: "his3", title: "Themes in Indian History – Part III", page: "https://ncert.nic.in/textbook.php?lehs3=0-4" },
+  geo1: { id: "geo1", title: "Fundamentals of Human Geography", page: "https://ncert.nic.in/textbook.php?legy1=0-8" },
+  geo2: { id: "geo2", title: "India: People and Economy", page: "https://ncert.nic.in/textbook.php?legy2=0-9" },
+  pol1: { id: "pol1", title: "Contemporary World Politics", page: "https://ncert.nic.in/textbook.php?leps1=0-7" },
+  pol2: { id: "pol2", title: "Politics in India since Independence", page: "https://ncert.nic.in/textbook.php?leps2=0-8" },
+  eco1: { id: "eco1", title: "Introductory Macroeconomics", page: "https://ncert.nic.in/textbook.php?leec1=0-6" },
+  eco2: { id: "eco2", title: "Indian Economic Development", page: "https://ncert.nic.in/textbook.php?keec1=0-8" },
+  flamingo: { id: "flamingo", title: "Flamingo", page: "https://ncert.nic.in/textbook.php?lefl1=0-13" },
+  vistas: { id: "vistas", title: "Vistas", page: "https://ncert.nic.in/textbook.php?levt1=0-6" },
   none: { id: "none", title: "", page: NCERT_HOME },
 };
 
@@ -183,7 +183,96 @@ const english = rows("english", [
   ["eng-memories", "Vistas: Memories of Childhood", "vistas", 15, 0, prose],
 ]);
 
-export const CHAPTERS: ChapterSeed[] = [...history, ...geography, ...polsci, ...english, ...economics];
+
+// Chapter PDFs on ncert.nic.in. Every file below was downloaded on 11 Dec 2026 and its printed
+// title read off the page (shown in the comment), so none of these is a guessed URL.
+// Notes: Flamingo's poems are files 11–15 (09 and 10 don't exist). Economics rows use CBSE unit
+// names, which differ a little from the NCERT chapter titles. NCERT serves its home page with
+// HTTP 200 for a missing file, so a link check must look for a PDF content type, not the status.
+export const NCERT_PDF: Record<string, string> = {
+  "his-bricks": "lehs101", // Bricks, Beads and Bones
+  "his-kings-farmers": "lehs102", // Kings, Farmers and Towns
+  "his-kinship": "lehs103", // Kinship, Caste and Class
+  "his-thinkers": "lehs104", // Thinkers, Beliefs and Buildings
+  "his-travellers": "lehs201", // Through the Eyes of Travellers
+  "his-bhakti-sufi": "lehs202", // Bhakti-Sufi Traditions
+  "his-vijayanagara": "lehs203", // An Imperial Capital
+  "his-peasants": "lehs204", // Peasants, Zamindars and the State
+  "his-colonialism": "lehs301", // Colonialism and the Countryside
+  "his-rebels": "lehs302", // Rebels and the Raj
+  "his-gandhi": "lehs303", // Mahatma Gandhi and the Nationalist Movement
+  "his-constitution": "lehs304", // Framing the Constitution
+  "geo-nature-scope": "legy101", // Human Geography
+  "geo-world-population": "legy102", // The World Population
+  "geo-human-development": "legy103", // Human Development
+  "geo-primary": "legy104", // Primary Activities
+  "geo-secondary": "legy105", // Secondary Activities
+  "geo-tertiary": "legy106", // Tertiary and Quaternary Activities
+  "geo-transport-world": "legy107", // Transport and Communication
+  "geo-trade-world": "legy108", // International Trade
+  "geo-india-population": "legy201", // POPULATION
+  "geo-settlements": "legy202", // HUMAN SETTLEMENTS
+  "geo-land-agriculture": "legy203", // LAND RESOURCES AND AGRICULTURE
+  "geo-water": "legy204", // WATER RESOURCES
+  "geo-minerals": "legy205", // MINERAL AND ENERGY RESOURCES
+  "geo-planning": "legy206", // PLANNING AND SUSTAINABLE DEVELOPMENT IN INDIAN CONTEXT
+  "geo-transport-india": "legy207", // TRANSPORT AND COMMUNICATION
+  "geo-trade-india": "legy208", // INTERNATIONAL TRADE
+  "geo-issues": "legy209", // GEOGRAPHICAL PERSPECTIVE ON SELECTED ISSUES AND PROBLEMS
+  "pol-bipolarity": "leps101", // The End of Bipolarity
+  "pol-centres-of-power": "leps102", // Contemporary Centres of Power
+  "pol-south-asia": "leps103", // Contemporary South Asia
+  "pol-intl-orgs": "leps104", // International Organisations
+  "pol-security": "leps105", // Security in the Contemporary World
+  "pol-environment": "leps106", // Environment and Natural Resources
+  "pol-globalisation": "leps107", // Globalisation
+  "pol-nation-building": "leps201", // CHALLENGES OF NATION BUILDING
+  "pol-one-party": "leps202", // ERA OF ONE-PARTY DOMINANCE
+  "pol-planned-dev": "leps203", // POLITICS OF PLANNED DEVELOPMENT
+  "pol-external": "leps204", // INDIA’S EXTERNAL RELATIONS
+  "pol-congress-system": "leps205", // CHALLENGES TO AND RESTORATION OF THE CONGRESS SYSTEM
+  "pol-crisis": "leps206", // THE CRISIS OF DEMOCRATIC ORDER
+  "pol-regional": "leps207", // REGIONAL ASPIRATIONS
+  "pol-recent": "leps208", // RECENT DEVELOPMENTS IN INDIAN POLITICS
+  "eco-national-income": "leec102", // National Income Accounting
+  "eco-money-banking": "leec103", // Money and Banking
+  "eco-income-employment": "leec104", // Determination of Income and Employment
+  "eco-budget": "leec105", // Government Budget and the Economy
+  "eco-bop": "leec106", // Open Economy Macroeconomics
+  "eco-eve-independence": "keec101", // Indian Economy on the Eve of Independence
+  "eco-1950-1990": "keec102", // Indian Economy 1950–1990
+  "eco-lpg": "keec103", // Liberalisation, Privatisation and Globalisation: an Appraisal
+  "eco-human-capital": "keec104", // Human Capital Formation in India
+  "eco-rural": "keec105", // Rural Development
+  "eco-employment": "keec106", // Employment : Growth, Informalisation and other Issues
+  "eco-environment": "keec107", // Environment and Sustainable Development
+  "eco-comparative": "keec108", // Comparative Development Experiences of India and its Neighbours
+  "eng-last-lesson": "lefl101", // The Last Lesson
+  "eng-lost-spring": "lefl102", // Lost Spring
+  "eng-deep-water": "lefl103", // Deep Water
+  "eng-rattrap": "lefl104", // The Rattrap
+  "eng-indigo": "lefl105", // Indigo
+  "eng-poets-pancakes": "lefl106", // Poets and Pancakes
+  "eng-interview": "lefl107", // The Interview
+  "eng-going-places": "lefl108", // Going Places
+  "eng-mother-66": "lefl111", // My Mother at Sixty-six
+  "eng-keeping-quiet": "lefl112", // Keeping Quiet
+  "eng-thing-of-beauty": "lefl113", // A Thing of Beauty
+  "eng-roadside-stand": "lefl114", // A Roadside Stand
+  "eng-aunt-jennifer": "lefl115", // Aunt Jennifer’s Tigers
+  "eng-third-level": "levt101", // The Third Level
+  "eng-tiger-king": "levt102", // The Tiger King
+  "eng-journey": "levt103", // Journey to the end of the Earth
+  "eng-enemy": "levt104", // The Enemy
+  "eng-face-of-it": "levt105", // On The Face Of It
+  "eng-memories": "levt106", // Memories of Childhood
+};
+
+export const ncertPdfUrl = (file: string) => `https://ncert.nic.in/textbook/pdf/${file}.pdf`;
+
+export const CHAPTERS: ChapterSeed[] = [...history, ...geography, ...polsci, ...english, ...economics].map((c) =>
+  NCERT_PDF[c.id] ? { ...c, ncertPdf: ncertPdfUrl(NCERT_PDF[c.id]) } : c,
+);
 
 const byId = new Map(CHAPTERS.map((c) => [c.id, c]));
 
