@@ -155,6 +155,12 @@ production build and the Playwright flows on every push.
 
 ## Checks
 
+- Live site: https://board-prep-tracker-bay.vercel.app
+- `node scripts/live-check.mjs <url>`: uses a deployed copy the way she would, at the tablet's
+  three shapes (1340×800, 800×1340, 670×800): onboarding, two tasks done, exam timer, mock score,
+  backup export, reload, install files, layout and touch-target sizes, and use with the internet
+  off. It never links to the server, so it leaves nothing in the database.
+
 - `npm test`: planner, priority, timers, streaks, reports, alerts, access rules, tests feature.
 - `npm run test:e2e`: (1) the app used with the network switched off; (2) Guardian sets a test →
   she attempts it with a photo → the clock hands it in → he checks it → she sees the result, plus

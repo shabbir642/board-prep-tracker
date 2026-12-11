@@ -14,4 +14,4 @@ export const GET = route(async ({ req, db }) => {
   // Slide the cookie's expiry forward now and then, so a device in regular use stays linked.
   const renew = me && token && Date.now() - me.lastSeen > 7 * 86_400_000;
   return json(body, renew ? { headers: { "Set-Cookie": sessionCookie(req, token) } } : {});
-});
+}, { whenNotConfigured: { configured: false, claimed: false, me: null } });

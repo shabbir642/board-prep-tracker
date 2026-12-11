@@ -83,7 +83,7 @@ const AUTH_STATUS: Record<AuthError["code"], number> = { bad_code: 400, too_many
 type Handler = (ctx: { req: Request; db: Db }) => Promise<Response>;
 
 /** Wraps a route: opens the database, checks the origin for writes, and turns known errors into clean responses. */
-export function route(handler: Handler, opts: { write?: boolean } = {}) {
+export function route(handler: Handler, opts: { write?: boolean; whenNotConfigured?: unknown } = {}) {
   return async (req: Request): Promise<Response> => {
     // Every route depends on who is asking, so none of them can be prerendered at build time.
     await connection();
@@ -94,6 +94,8 @@ export function route(handler: Handler, opts: { write?: boolean } = {}) {
     } catch (e) {
       if (e instanceof HttpError || e instanceof TestError) return error(e.status, e.code, e.message);
       if (e instanceof AuthError) return error(AUTH_STATUS[e.code], e.code, e.message);
+      // A route may have an ordinary answer for "no database yet" (the app then runs on one device only).
+      if (e instanceof NotConfigured && opts.whenNotConfigured !== undefined) return json(opts.whenNotConfigured);
       if (e instanceof NotConfigured) return error(503, "not_configured", "The server's database isn't set up yet.");
       // Next.js signals (such as "this can't be prerendered") travel as errors and must pass through.
       if (e && typeof e === "object" && "digest" in e && typeof e.digest === "string" && e.digest.startsWith("NEXT_")) throw e;
