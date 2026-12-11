@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+/* Two-pane layout: landscape tablets and laptops. Portrait and split-screen fall back to one column. */
+@custom-variant wide (@media (min-width: 840px) and (orientation: landscape));
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #fbf7ee;
+  --surface: #ffffff;
+  --surface-2: #f4eedf;
+  --ink: #1f2a44;
+  --ink-soft: #5a6478;
+  --line: #e7dfcf;
+  --primary: #27457a;
+  --primary-ink: #ffffff;
+  --accent: #b86e00;
+  --accent-bg: #fdecc4;
+  --good: #23794d;
+  --warn: #a35200;
+
+  --history: #b24a2c;
+  --geography: #23794d;
+  --polsci: #454cc0;
+  --english: #86407d;
+  --economics: #0c7676;
+  --history-bg: #f8e4dc;
+  --geography-bg: #dcf0e4;
+  --polsci-bg: #e3e4f8;
+  --english-bg: #f1e0ef;
+  --economics-bg: #d9efef;
+}
+
+/* Dark values, applied for the system setting unless she picked light, or when she picked dark. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151c;
+    --surface: #1b202b;
+    --surface-2: #232a38;
+    --ink: #ece9e1;
+    --ink-soft: #a7afbf;
+    --line: #2f3748;
+    --primary: #9bb8ee;
+    --primary-ink: #10182a;
+    --accent: #f5b83d;
+    --accent-bg: #3a2e12;
+    --good: #6fd09b;
+    --warn: #f0a560;
+
+    --history: #ef9a7c;
+    --geography: #74cf9c;
+    --polsci: #a3a8f5;
+    --english: #dc9ad3;
+    --economics: #5fcfcf;
+    --history-bg: #3a231b;
+    --geography-bg: #1a3226;
+    --polsci-bg: #23264a;
+    --english-bg: #36203a;
+    --economics-bg: #143434;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12151c;
+  --surface: #1b202b;
+  --surface-2: #232a38;
+  --ink: #ece9e1;
+  --ink-soft: #a7afbf;
+  --line: #2f3748;
+  --primary: #9bb8ee;
+  --primary-ink: #10182a;
+  --accent: #f5b83d;
+  --accent-bg: #3a2e12;
+  --good: #6fd09b;
+  --warn: #f0a560;
+
+  --history: #ef9a7c;
+  --geography: #74cf9c;
+  --polsci: #a3a8f5;
+  --english: #dc9ad3;
+  --economics: #5fcfcf;
+  --history-bg: #3a231b;
+  --geography-bg: #1a3226;
+  --polsci-bg: #23264a;
+  --english-bg: #36203a;
+  --economics-bg: #143434;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-accent: var(--accent);
+  --color-accent-bg: var(--accent-bg);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-history: var(--history);
+  --color-geography: var(--geography);
+  --color-polsci: var(--polsci);
+  --color-english: var(--english);
+  --color-economics: var(--economics);
+  --color-history-bg: var(--history-bg);
+  --color-geography-bg: var(--geography-bg);
+  --color-polsci-bg: var(--polsci-bg);
+  --color-english-bg: var(--english-bg);
+  --color-economics-bg: var(--economics-bg);
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* Comfortable touch targets everywhere. */
+button,
+a,
+select,
+input,
+textarea {
+  touch-action: manipulation;
+}
+input,
+select,
+textarea {
+  font-size: 16px; /* stops mobile browsers zooming on focus */
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Micro-animations: a check-off bounce and a streak flame flicker. */
+@keyframes pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+@keyframes flicker {
+  0%, 100% { transform: scale(1) rotate(-2deg); }
+  50% { transform: scale(1.08) rotate(2deg); }
+}
+.anim-pop { animation: pop 260ms ease-out; }
+.anim-flame { animation: flicker 1.8s ease-in-out infinite; transform-origin: 50% 90%; display: inline-block; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
+}
