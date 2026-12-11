@@ -168,6 +168,39 @@ production build and the Playwright flows on every push.
 - Lighthouse (mobile, production build): Today 100 / 100 / 100 and onboarding 96 / 100 / 100 for
   Performance / Accessibility / Best Practices.
 
+## Guides
+
+**For her (tablet)**
+
+1. Open the site, type your name and the setup code from your brother, and answer four short questions. Your plan is built.
+2. Each day open **Today**: do a task, then tap **Done**, **Partly** or **Skip**. Missed work moves forward by itself.
+3. Use **Focus timer** for study blocks and **Papers** for timed 3-hour papers; log the score and the chapters that cost marks.
+4. A **Test from Bhai** card means he has set a test: start it when you have the time free, type or photograph your answers, and hand it in.
+5. In the evening do the 20-second check-in. **Settings → What Bhai sees** shows exactly what he can see; your daily mood, sleep and notes stay yours.
+
+**For the Guardian (phone or laptop)**
+
+1. Ask her for an invite code (**Settings → Devices and sharing → Invite**), open the site on your phone and enter it.
+2. **Dashboard** shows today's plan against done, the week, each subject and her shared notes. You can read everything there and change none of it.
+3. Send a short nudge or suggest one focus chapter; she sees it on Today and can accept it.
+4. **Tests**: write a test or use "Quick test on one chapter", send it, then check it under **To check** and return it with marks and one thing to improve.
+5. **Reports** has a one-page report every Sunday evening and the alert switches. Use "Download report (PDF)" to keep a copy.
+
+## Checklist for the real tablet (Samsung Internet and Chrome)
+
+Do each line once in Samsung Internet and once in Chrome on the Galaxy Tab A9.
+
+- [ ] Open the site, finish onboarding with the setup code, and see Today with a plan.
+- [ ] Add to Home screen (Samsung Internet: ☰ → Add to → Home screen; Chrome: ⋮ → Add to Home screen). Open it from the icon: it should fill the screen with no address bar, and you should still be signed in. If the installed app asks for a code, make a link code in the browser copy (Settings → Devices and sharing) and enter it.
+- [ ] Turn the tablet: landscape shows the menu on the left with two panes; portrait shows the tab bar at the bottom.
+- [ ] Split screen with a PDF beside it: everything is still reachable, nothing scrolls sideways.
+- [ ] Start a Focus timer, lock the screen for two minutes, unlock: the time has moved on by two minutes.
+- [ ] Start a 3-hour paper timer, switch to another app and back: the timer is still right. Stop it.
+- [ ] Turn on aeroplane mode, close and reopen the app, mark a task done, turn aeroplane mode off: the change reaches the Guardian dashboard within a minute.
+- [ ] Attempt a test from the Guardian with one photo taken by the camera; hand it in; the Guardian can open and zoom the photo.
+- [ ] Dark mode (Settings → Theme) is readable on every screen.
+- [ ] Export a backup from Settings and find the file in Downloads.
+
 ## Not in this version
 
 - Email: no magic-link sign-in, and the Sunday report and alerts are shown on the Guardian
