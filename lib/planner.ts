@@ -79,6 +79,8 @@ export interface PlanInput {
   behind: boolean;
   /** Chapters that carry a ⚖ CLAT link. */
   clatChapterIds: string[];
+  /** Chapters she agreed to focus on after a suggestion from her Guardian: their work comes first. */
+  focusChapters?: string[];
 }
 
 export type PlanWarning =
@@ -143,6 +145,9 @@ export function capacityMin(day: Day, cfg: PlanConfig): number {
 }
 
 /** The CLAT Bridge guardrail: never in Phases C–D, never when behind, never when switched off. */
+/** Added to a chapter's score when she has accepted it as a focus chapter. Larger than any normal score. */
+export const FOCUS_BOOST = 1000;
+
 export function clatAllowed(phase: Phase, behind: boolean, enabled: boolean): boolean {
   return enabled && !behind && (phase === "A" || phase === "B");
 }
@@ -242,7 +247,9 @@ export function generatePlan(input: PlanInput): PlanResult {
   );
   const rank = (id: string): ChapterPriority => ranks.get(id) ?? { level: "Low", weight: 0, starred: false };
   const conf = (id: string) => input.progress[id]?.confidence ?? 3;
-  const score = (id: string) => priorityScore(rank(id).weight, conf(id));
+  const focusSet = new Set(input.focusChapters ?? []);
+  // An accepted focus chapter outranks everything else in its class, without changing her own ratings.
+  const score = (id: string) => priorityScore(rank(id).weight, conf(id)) + (focusSet.has(id) ? FOCUS_BOOST : 0);
 
   const active = input.chapters.filter((c) => c.inSyllabus && !input.progress[c.id]?.hidden);
   const study = active.filter((c) => c.kind !== "skill");

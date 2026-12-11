@@ -2,6 +2,7 @@
 // every accepted write gets the next server sequence number so devices can ask "what's new since N".
 
 import { applyWrite, canRead, isSyncTable, redact, type Rec, type SyncTable } from "./access";
+import type { Role } from "./access";
 import type { Device } from "./auth";
 import type { Db } from "./db";
 
@@ -115,7 +116,7 @@ export async function pull(db: Db, device: Device, since: number): Promise<PullR
 }
 
 /** All current records of the tables a role may read, for building the Guardian's view on the server. */
-export async function readAll(db: Db, studentId: string, role: Device["role"], tables: SyncTable[]): Promise<Record<string, Rec[]>> {
+export async function readAll(db: Db, studentId: string, role: Role, tables: SyncTable[]): Promise<Record<string, Rec[]>> {
   const out: Record<string, Rec[]> = {};
   for (const t of tables) out[t] = [];
   if (!tables.length) return out;
@@ -125,7 +126,7 @@ export async function readAll(db: Db, studentId: string, role: Device["role"], t
     const table = String(row.tbl);
     if (!isSyncTable(table)) continue;
     const data = JSON.parse(String(row.data)) as Rec;
-    if (canRead(role, table, data)) out[table].push(data);
+    if (canRead(role, table, data)) out[table].push(redact(role, table, data)!);
   }
   return out;
 }

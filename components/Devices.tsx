@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button, Card, inputClass } from "@/components/ui";
 import {
@@ -281,6 +282,11 @@ export function Devices({ brotherName = "your brother" }: { brotherName?: string
             button={guardian ? "Make a link code for her tablet" : "Link another device of mine"}
             explain={guardian ? "She opens the app on her tablet and enters this code." : "Open the app on the other device and enter this code."}
           />
+          {!guardian && (
+            <Link href="/settings/shared" className="flex min-h-12 items-center justify-center rounded-xl border border-line bg-surface-2 px-4 text-[15px] font-bold">
+              See what {brotherName} sees
+            </Link>
+          )}
           <DeviceList role={link.role} />
           {guardian && (
             <Button variant="ghost" onClick={() => void signOutDevice()}>

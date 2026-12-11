@@ -111,10 +111,11 @@ describe("what a guardian can change: nothing of hers", () => {
       item("tasks", rec("read:his-bricks", { status: "done", date: "2026-12-11" })),
       item("dayLogs", rec("2026-12-11", { done: 3, planned: 5 })),
       item("papers", rec("sqp-history", { marks: 58, maxMarks: 80 })),
-      item("chapters", rec("his-bricks", { status: "read", confidence: 3 })),
+      item("chapters", rec("his-bricks", { status: "read", confidence: 3, notes: "my private margin note" })),
+      item("caNotes", rec("ca1", { headline: "An editorial", learned: "something of hers" })),
       item("settings", rec("hoursPerDay", { value: 5 })),
     ], T0);
-    expect(r).toMatchObject({ accepted: 5, rejected: [], stale: 0 });
+    expect(r).toMatchObject({ accepted: 6, rejected: [], stale: 0 });
   });
 
   it("refuses every guardian write to her plan, logs, scores, progress and settings", async () => {
@@ -166,6 +167,20 @@ describe("what a guardian can see", () => {
     expect(all.checkins).toEqual([]);
     expect(all.reflections.map((r) => r.text)).toEqual(["maps are hard"]);
     expect(all.papers).toHaveLength(1);
+  });
+
+  it("never receives her chapter notes or her current-affairs notebook", async () => {
+    const p = await pull(db, guardian, 0);
+    const chapter = p.records.find((r) => r.table === "chapters" && r.data.id === "his-bricks")!;
+    expect(chapter.data).toMatchObject({ status: "read", confidence: 3 });
+    expect(chapter.data.notes).toBeUndefined();
+    expect(p.records.some((r) => r.table === "caNotes")).toBe(false);
+    expect(JSON.stringify(p.records)).not.toContain("margin note");
+    const all = await readAll(db, guardian.studentId, "guardian", ["chapters", "caNotes"]);
+    expect(JSON.stringify(all)).not.toMatch(/margin note|something of hers/);
+    // She still gets her own notes back on another device.
+    const mine = await pull(db, student, 0);
+    expect(mine.records.find((r) => r.table === "chapters" && r.data.id === "his-bricks")!.data.notes).toBe("my private margin note");
   });
 
   it("stops seeing a reflection once she unshares it", async () => {

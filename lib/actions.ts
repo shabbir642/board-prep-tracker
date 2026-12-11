@@ -116,7 +116,26 @@ export function buildPlanInput(day: Day, behind: boolean): PlanInput {
     writingAttempts,
     behind,
     clatChapterIds: CLAT_CHAPTER_IDS,
+    focusChapters: acceptedFocus(day),
   };
+}
+
+/** Focus chapters she accepted from her Guardian in the last two weeks. */
+export function acceptedFocus(day: Day): string[] {
+  const from = addDays(day, -14);
+  return all("nudges")
+    .filter((n) => n.kind === "focus_suggestion" && n.accepted && n.chapterId && n.seenAt !== undefined && istDay(n.seenAt) >= from)
+    .map((n) => n.chapterId!);
+}
+
+// ---------- messages from her Guardian ----------
+
+/** Marks a nudge as seen. For a focus suggestion, "accepted" moves that chapter to the front of her plan. */
+export function answerNudge(id: string, accepted?: boolean): void {
+  const n = get("nudges", id);
+  if (!n) return;
+  put("nudges", { ...n, seenAt: Date.now(), ...(accepted === undefined ? {} : { accepted }) });
+  if (n.kind === "focus_suggestion") replan();
 }
 const NO_TESTS: PendingTest[] = [];
 

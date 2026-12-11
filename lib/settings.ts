@@ -1,47 +1,18 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { DEFAULT_DATES, PLACEHOLDER_EXAM_DATE, SUBJECT_IDS, type SubjectId } from "@/data/subjects";
+import { DEFAULT_SETTINGS, settingsFromRows } from "./settingsModel";
 import { all, put, subscribe, type KV } from "./store";
 import type { Settings } from "./types";
 
-const each = <T,>(v: T): Record<SubjectId, T> => Object.fromEntries(SUBJECT_IDS.map((s) => [s, v])) as Record<SubjectId, T>;
-
-export const DEFAULT_SETTINGS: Settings = {
-  name: "",
-  onboarded: false,
-  hoursPerDay: 5,
-  examDates: each(PLACEHOLDER_EXAM_DATE),
-  examDatesConfirmed: false,
-  planStart: DEFAULT_DATES.planStart,
-  prepDeadline: DEFAULT_DATES.prepDeadline,
-  firstExam: DEFAULT_DATES.firstExam,
-  mocksPerSubject: 6,
-  targets: each(80),
-  feltPrepared: each(3),
-  theme: "system",
-  nudges: true,
-  clat: true,
-  pomodoro: { focus: 25, rest: 5 },
-  lightDays: [],
-  restDays: [],
-  baseline: {},
-  brotherName: "Bhai",
-};
+export { DEFAULT_SETTINGS };
 
 let cached: { rows: KV[]; value: Settings } | null = null;
 
-/** Settings are stored one key per record, so two devices editing different settings never clash. */
 export function getSettings(): Settings {
   const rows = all("settings");
   if (cached && cached.rows === rows) return cached.value;
-  const value = { ...DEFAULT_SETTINGS } as Record<string, unknown>;
-  for (const r of rows) {
-    if (r.id in DEFAULT_SETTINGS || r.id === "clatDate" || r.id === "baselineAt" || r.id === "inviteCardDismissed" || r.id === "focusSetupDone") {
-      value[r.id] = r.value;
-    }
-  }
-  cached = { rows, value: value as unknown as Settings };
+  cached = { rows, value: settingsFromRows(rows) };
   return cached.value;
 }
 

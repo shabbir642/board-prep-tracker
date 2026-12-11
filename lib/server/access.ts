@@ -5,6 +5,7 @@
 // - Day-level mood and sleep ("checkins") never leave for a Guardian device at all; the Guardian
 //   only ever gets weekly averages, computed on the server.
 // - Reflections reach the Guardian only when she ticked "share".
+// - Her current-affairs notebook and her private notes on chapters stay hers.
 // - Nudges are written by the Guardian; the student may only mark one seen or accepted.
 
 export type Role = "student" | "guardian";
@@ -26,7 +27,7 @@ export const RULES = {
   drills: { owner: "student", guardian: "all" },
   questions: { owner: "student", guardian: "all" },
   checklist: { owner: "student", guardian: "all" },
-  caNotes: { owner: "student", guardian: "all" },
+  caNotes: { owner: "student", guardian: "none" },
   reviews: { owner: "student", guardian: "all" },
   weakFixes: { owner: "student", guardian: "all" },
   settings: { owner: "student", guardian: "all" },
@@ -49,13 +50,22 @@ export function canRead(role: Role, table: SyncTable, rec: Rec): boolean {
   return false;
 }
 
+/** Fields removed from a record before it goes to a Guardian device. */
+const GUARDIAN_HIDDEN_FIELDS: Partial<Record<SyncTable, string[]>> = { chapters: ["notes"] };
+
 /**
  * What to send a device about one record: the record, an empty tombstone, or nothing.
  * A reflection she has unshared (or never shared) reaches a Guardian device only as a contentless
  * tombstone, so a copy pulled while it was shared disappears there too.
  */
 export function redact(role: Role, table: SyncTable, rec: Rec): Rec | null {
-  if (canRead(role, table, rec)) return rec;
+  if (canRead(role, table, rec)) {
+    const hide = role === "guardian" ? GUARDIAN_HIDDEN_FIELDS[table] : undefined;
+    if (!hide) return rec;
+    const copy: Rec = { ...rec };
+    for (const k of hide) delete copy[k];
+    return copy;
+  }
   const rule: Rule = RULES[table];
   if (rule.guardian === "shared") return { id: rec.id, updatedAt: rec.updatedAt, deleted: true };
   return null;

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { Checkin } from "@/components/today/Checkin";
 import { SundayCard } from "@/components/today/SundayCard";
+import { NudgeCards } from "@/components/today/NudgeCard";
 import { TaskRow } from "@/components/today/TaskRow";
 import { Button, Card, EmptyState, ProgressRing } from "@/components/ui";
 import { quoteFor } from "@/data/quotes";
@@ -101,6 +102,7 @@ function TodayPage() {
           />
         </div>
 
+        <NudgeCards />
         <SundayCard />
 
         {phase === "D" && (
