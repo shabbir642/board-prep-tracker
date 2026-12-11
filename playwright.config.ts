@@ -27,7 +27,7 @@ export default defineConfig({
       TURSO_DATABASE_URL: "file:./.data/e2e.db",
       TURSO_AUTH_TOKEN: "",
       SETUP_CODE: "e2e-setup-code",
-      CRON_SECRET: "e2e-cron-secret",
+      CRON_SECRET: "e2e-cron-secret-123",
       NODE_OPTIONS: "--max-old-space-size=4096",
     },
   },

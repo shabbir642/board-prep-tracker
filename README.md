@@ -43,7 +43,7 @@ at a hosted database.
 | `TURSO_DATABASE_URL` | server | Turso (libSQL) database URL. `file:./.data/local.db` for local work. |
 | `TURSO_AUTH_TOKEN` | server | Auth token for the hosted database. Empty for a local file. |
 | `SETUP_CODE` | server | Required, at least 8 characters. Needed to claim the Student role on first run, and the way back in if every linked device is lost. Pick something long and keep it private. |
-| `CRON_SECRET` | server | Secret Vercel Cron sends when it calls the report and alert routes. |
+| `CRON_SECRET` | server | At least 16 characters. Vercel Cron sends it as `Authorization: Bearer …` when it calls the report and alert routes; without it those routes refuse everyone. |
 
 Never commit real values. `.env*` files are git-ignored except `.env.example`.
 
@@ -91,6 +91,28 @@ goes through one module, `lib/server/access.ts`:
   and "one thing to improve", and returns it. A score under 50% gives the test's chapters an extra
   revision slot in her plan.
 
+### Weekly report and alerts
+
+Two scheduled jobs (`vercel.json`) run on the server. Both need `CRON_SECRET`.
+
+| Job | When (IST) | What it does |
+|---|---|---|
+| `/api/cron/weekly-report` | Sunday, about 7 pm | Builds the week's one-page report and saves it under **Guardian → Reports**. Past weeks are kept. |
+| `/api/cron/daily-alerts` | Every day, about 9 pm | Raises at most one alert, shown at the top of the Guardian dashboard. |
+
+On Vercel's Hobby plan a job runs once a day, at some point within its hour.
+
+- The report covers the week against the plan, what she finished, what slipped, mock and test
+  scores, the streak, the top three chapters for next week and one suggested thing to say or do.
+  "Download report (PDF)" uses the browser's print screen (Save as PDF). He can also build the
+  current week's report at any time.
+- Alerts: low mood three days running, no study for two days, a mock more than 15 points under
+  target, more than 30% behind the plan for the week, a test waiting to be checked. Each kind can be
+  switched off on the Reports page. The same thing is not repeated for four days.
+- **No email is sent in this version.** `lib/report.ts` already renders the report as HTML, so a
+  mailer can be added later without changing the rules.
+- To run a job by hand: `curl -H "Authorization: Bearer $CRON_SECRET" https://<your-app>/api/cron/weekly-report`
+
 ## Project layout
 
 ```
@@ -99,7 +121,7 @@ components/  UI pieces
 data/        static seed data: subjects, chapters, papers, drill questions, quotes, CLAT links
 lib/         pure logic: planner, priority, timers, dates, reports, alerts, client sync
 lib/server/  everything that runs on the server: migrations, sign-in, access rules, sync
-tests/       Vitest unit tests
+tests/       Vitest unit tests; tests/e2e holds the Playwright flow
 public/      icons and web app manifest
 ```
 

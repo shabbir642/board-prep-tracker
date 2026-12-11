@@ -86,7 +86,8 @@ const chapterName = (id: string) => {
   return c ? shortTitle(c) : id;
 };
 
-function studied(d: GuardianData): Set<Day> {
+/** Days with any real study on them. */
+export function studiedDays(d: Pick<GuardianData, "dayLogs" | "focus" | "drills">): Set<Day> {
   const out = new Set<Day>();
   for (const l of live(d.dayLogs)) if (l.done + l.partial > 0 || (l.hoursReported ?? 0) > 0) out.add(l.date);
   for (const f of live(d.focus)) if (f.minutes >= 15) out.add(f.date);
@@ -131,7 +132,7 @@ export function buildGuardianView(d: GuardianData): GuardianView {
     return { id, updatedAt: 0, status: "not_started", confidence: (c ? s.feltPrepared[c.subject] : 3) ?? 3, notes: "" };
   };
   const logs = live(d.dayLogs);
-  const days = studied(d);
+  const days = studiedDays(d);
   const streak = computeStreak(days, today, s.planStart);
   const st = statusOf(logs, days, today, s.planStart, s.restDays);
   const todayLog = logs.find((l) => l.date === today);

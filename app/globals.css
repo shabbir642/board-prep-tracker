@@ -169,7 +169,26 @@ textarea {
   }
 }
 
+/* Printing (the report's "Download PDF"): always light, whatever the screen theme is. */
 @media print {
+  :root,
+  :root[data-theme="dark"],
+  :root:not([data-theme="light"]) {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f4f4f4;
+    --ink: #111111;
+    --ink-soft: #444444;
+    --line: #cccccc;
+    --primary: #27457a;
+    --primary-ink: #ffffff;
+    --accent: #b86e00;
+    --accent-bg: #f6f0e0;
+    --good: #23794d;
+    --warn: #a35200;
+  }
   .no-print { display: none !important; }
   body { background: #fff; color: #000; }
+  @page { margin: 14mm; }
 }

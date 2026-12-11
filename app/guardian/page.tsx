@@ -1,6 +1,7 @@
 "use client";
 
 import { Devices } from "@/components/Devices";
+import { AlertCards } from "@/components/guardian/Alerts";
 import { NudgeBox } from "@/components/guardian/NudgeBox";
 import { TestsSummary } from "@/components/guardian/TestsSummary";
 import { Glance, HabitsSection, PracticeSection, SubjectsSection, SundaySection } from "@/components/guardian/Sections";
@@ -19,6 +20,7 @@ function GuardianHome() {
         sub={`You can see her progress here. Only she can change it.${sync.phase === "offline" ? " You're offline, so this may be a little old." : ""}`}
       />
       <div className="space-y-3">
+        <AlertCards />
         <Glance v={v} />
         <div className="grid gap-3 lg:grid-cols-2 lg:items-start">
           <div className="min-w-0 space-y-3">

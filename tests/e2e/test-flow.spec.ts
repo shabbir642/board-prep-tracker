@@ -5,6 +5,7 @@ import { deflateSync } from "node:zlib";
 // Guardian creates a test → she attempts it with a photo → the clock hands it in → he checks it
 // → she sees her marks, his comments and the model answer.
 
+const CRON = "Bearer e2e-cron-secret-123";
 const MODEL_ANSWER = "It brought together many social groups and ideologies under one party.";
 
 /** A small real PNG, so the tablet-side compression has something to decode. */
@@ -127,6 +128,23 @@ test("Guardian sets a test, she attempts it, he checks it, she sees the result",
   await expect(her.getByText(/Waiting for Bhai to check/)).toBeVisible();
   await expect(her.getByText(MODEL_ANSWER)).toHaveCount(0);
 
+  // ---- the evening job tells him a test is waiting (and only the scheduler may run it) ----
+  await him.goto("/guardian/reports");
+  await him.getByLabel(/More than 30% behind/).uncheck(); // keep this run about the test
+  await expect(him.getByLabel(/More than 30% behind/)).not.toBeChecked();
+  expect((await him.request.get("/api/cron/daily-alerts")).status()).toBe(401);
+  expect((await him.request.get("/api/cron/daily-alerts", { headers: { authorization: "Bearer wrong" } })).status()).toBe(401);
+  const job = await him.request.get("/api/cron/daily-alerts", { headers: { authorization: CRON } });
+  expect(await job.json()).toEqual({ ok: true, raised: 1 });
+  const again = await him.request.get("/api/cron/daily-alerts", { headers: { authorization: CRON } });
+  expect(await again.json()).toEqual({ ok: true, raised: 0 }); // at most one a day
+  await him.goto("/guardian");
+  await expect(him.getByText("A test is waiting for you")).toBeVisible();
+  await him.getByRole("button", { name: "Got it" }).click();
+  await expect(him.getByText("A test is waiting for you")).toHaveCount(0);
+  // Her tablet is never given alerts or reports.
+  expect(await her.evaluate(async () => (await fetch("/api/guardian/reports")).status)).toBe(403);
+
   // ---- he checks it ----
   await him.goto("/guardian/tests");
   await expect(him.getByRole("heading", { name: "To check (1)" })).toBeVisible();
@@ -156,6 +174,18 @@ test("Guardian sets a test, she attempts it, he checks it, she sees the result",
   await expect(her.getByText("Good. Add one example.")).toBeVisible();
   await her.getByText("Model answer / marking points").click();
   await expect(her.getByText(MODEL_ANSWER)).toBeVisible();
+
+  // ---- the weekly report: the Sunday job runs, and this week's report shows the test ----
+  const weekly = await him.request.get("/api/cron/weekly-report", { headers: { authorization: CRON } });
+  expect(await weekly.json()).toMatchObject({ ok: true, reports: 1 });
+  await him.goto("/guardian/reports");
+  await him.getByRole("button", { name: "Build this week's so far" }).click();
+  await expect(him.getByText('Your test "One-Party Dominance check": 3/4 (75%).')).toBeVisible();
+  await expect(him.getByRole("heading", { name: "One thing to say or do" })).toBeVisible();
+  await expect(him.getByRole("heading", { name: "Top 3 chapters for next week" })).toBeVisible();
+  await expect(him.getByRole("button", { name: "Download report (PDF)" })).toBeVisible();
+  await expect(him.getByRole("combobox", { name: "Week" })).toContainText("in progress");
+  await expect(him.getByRole("combobox", { name: "Week" }).locator("option")).toHaveCount(2); // last week's, from the job, is kept
 
   // ---- and he still can't change anything of hers ----
   const refused = await him.evaluate(async () => {

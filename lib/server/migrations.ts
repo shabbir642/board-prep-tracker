@@ -104,4 +104,34 @@ export const MIGRATIONS: Migration[] = [
       `CREATE INDEX answer_photos_by_test ON answer_photos (test_id)`,
     ],
   },
+  {
+    id: "003_reports",
+    sql: [
+      // One saved report per week. Rebuilding a week replaces it.
+      `CREATE TABLE reports (
+        student_id TEXT NOT NULL REFERENCES students(id),
+        week_start TEXT NOT NULL,
+        data TEXT NOT NULL,
+        created_at INTEGER NOT NULL,
+        PRIMARY KEY (student_id, week_start)
+      )`,
+      // At most one alert a day: the primary key makes a second insert for the same day fail.
+      `CREATE TABLE alerts (
+        student_id TEXT NOT NULL REFERENCES students(id),
+        day TEXT NOT NULL,
+        kind TEXT NOT NULL,
+        key TEXT NOT NULL,
+        title TEXT NOT NULL,
+        body TEXT NOT NULL,
+        created_at INTEGER NOT NULL,
+        seen_at INTEGER,
+        PRIMARY KEY (student_id, day)
+      )`,
+      `CREATE TABLE guardian_prefs (
+        student_id TEXT PRIMARY KEY REFERENCES students(id),
+        data TEXT NOT NULL,
+        updated_at INTEGER NOT NULL
+      )`,
+    ],
+  },
 ];

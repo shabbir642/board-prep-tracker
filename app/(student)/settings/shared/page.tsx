@@ -21,6 +21,15 @@ function SharedPreview() {
           <li>Anything you write in a check-in or weekly review, unless you tick “share”.</li>
           <li>Your notes on chapters, your current affairs notebook and your answer photos from drills.</li>
         </ul>
+        <h2 className="mt-3 font-extrabold">What else he gets</h2>
+        <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm">
+          <li>A one-page report every Sunday evening, made from what you see on this page.</li>
+          <li>Your answers and photos for the tests he sets you. Nothing from your own drills.</li>
+          <li>
+            At most one heads-up a day: no study for two days, well behind the plan for the week, a paper far under your target, a test waiting for him, or a low mood three days in a row. For mood he is only told it has been low, never the
+            numbers or anything you wrote.
+          </li>
+        </ul>
       </Card>
       <div className="space-y-3">
         <Glance v={v} />

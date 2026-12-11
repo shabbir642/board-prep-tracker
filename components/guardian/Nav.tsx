@@ -14,7 +14,7 @@ export function GuardianNav() {
   const path = usePathname();
   const toCheck = useTests().filter((t) => t.status === "submitted").length;
   return (
-    <nav className="sticky top-0 z-20 border-b border-line bg-surface" aria-label="Guardian">
+    <nav className="no-print sticky top-0 z-20 border-b border-line bg-surface" aria-label="Guardian">
       <ul className="mx-auto flex max-w-6xl gap-1 px-2 sm:px-4">
         {LINKS.map((l) => {
           const on = l.href === "/guardian" ? path === "/guardian" : path.startsWith(l.href);
