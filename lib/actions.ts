@@ -6,7 +6,7 @@
 import { CHAPTERS, chapterById } from "@/data/chapters";
 import { CLAT_CHAPTER_IDS } from "@/data/clatLinks";
 import type { SubjectId } from "@/data/subjects";
-import { addDays, istDay, type Day } from "./dates";
+import { addDays, istDay, weekStart, type Day } from "./dates";
 import { baseId, generatePlan, phaseOf, reflow, type HistoryTask, type PendingTest, type PlanConfig, type PlanInput, type PlanWarning } from "./planner";
 import { getSettings, setSetting } from "./settings";
 import { all, dropLocal, get, localGet, localSet, put, putMany } from "./store";
@@ -236,7 +236,7 @@ function applyCompletion(t: PlanTask): void {
     if (w) put("weakFixes", { ...w, done: true });
   }
   if (t.kind === "writing" && t.label && t.id.startsWith("write:")) bumpChecklist("writing", t.label, "english");
-  if (t.kind === "reading" && t.id.startsWith("readp:")) bumpChecklist("reading", "passages", "english", "Unseen passages done");
+  if (t.kind === "reading" && t.id.startsWith("readp:")) bumpChecklist("reading", weekStart(today()), "english", "Unseen passages");
   if (t.kind === "numericals" && t.label && t.id.startsWith("num:")) bumpChecklist("numericals", t.label, "economics");
 }
 
@@ -343,4 +343,53 @@ export function studiedDays(): Set<Day> {
   for (const f of all("focus")) if (f.minutes >= 15) out.add(f.date);
   for (const d of all("drills")) out.add(d.date);
   return out;
+}
+
+// ---------- past papers ----------
+
+export interface PaperLog {
+  paperId: string;
+  subject: SubjectId;
+  maxMarks: number;
+  status: "attempted" | "checked";
+  marks?: number;
+  minutesTaken?: number;
+  weakChapters: string[];
+  skills?: import("./types").ClatSkills;
+}
+
+/** Records a paper attempt and feeds weak chapters back into confidence and the plan. */
+export function logPaper(a: PaperLog): void {
+  const prev = get("papers", a.paperId);
+  const fresh = a.weakChapters.filter((id) => !(prev?.weakChapters ?? []).includes(id));
+  put("papers", {
+    id: a.paperId,
+    updatedAt: 0,
+    paperId: a.paperId,
+    subject: a.subject,
+    date: prev?.date ?? today(),
+    status: a.status,
+    marks: a.marks,
+    maxMarks: a.maxMarks,
+    minutesTaken: a.minutesTaken,
+    weakChapters: a.weakChapters,
+    skills: a.skills,
+  });
+  for (const id of fresh) {
+    nudgeConfidence(id, -1);
+    addWeakFix(id, "paper");
+  }
+  const now = Date.now();
+  for (const t of all("tasks")) {
+    if (t.paperId !== a.paperId || t.status !== "todo") continue;
+    if (t.kind === "mock" || (t.kind === "check_paper" && a.status === "checked")) {
+      put("tasks", { ...t, status: "done", doneAt: now, minutesSpent: t.kind === "mock" ? a.minutesTaken : undefined });
+    }
+  }
+  replan();
+}
+
+export function removePaperLog(paperId: string): void {
+  if (get("papers", paperId)) put("papers", { ...get("papers", paperId)!, deleted: true });
+  replan();
 }
