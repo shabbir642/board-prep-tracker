@@ -8,11 +8,12 @@ import { CLAT_CHAPTER_IDS } from "@/data/clatLinks";
 import { subjectById, type SubjectId } from "@/data/subjects";
 import { addDays, istDay, weekStart, type Day } from "./dates";
 import { baseId, generatePlan, phaseOf, reflow, type HistoryTask, type PendingTest, type PlanConfig, type PlanInput, type PlanWarning } from "./planner";
+import { LOW_DRILL_SCORE, rubricScore } from "./drills";
 import { getSettings, setSetting } from "./settings";
 import type { WeekInput } from "./stats";
 import { computeStreak } from "./streak";
-import { all, dropLocal, get, localGet, localSet, put, putMany } from "./store";
-import { STATUS_ORDER, type ChapterProgress, type ChapterStatus, type DayLog, type PlanTask, type SkipReason } from "./types";
+import { all, blobPut, dropLocal, get, localGet, localSet, put, putMany } from "./store";
+import { STATUS_ORDER, type ChapterProgress, type ChapterStatus, type DayLog, type DrillRubric, type PlanTask, type SkipReason } from "./types";
 
 export function uid(): string {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
@@ -453,4 +454,39 @@ export function saveReviewAnswer(ws: Day, text: string, shared: boolean): void {
   const cur = get("reflections", id);
   if (text.trim()) put("reflections", { id, updatedAt: 0, date: addDays(ws, 6), kind: "weekly_review", text: text.trim(), shared });
   else if (cur) put("reflections", { ...cur, deleted: true });
+}
+
+// ---------- CLAT Bridge ----------
+
+/** Logs today's "read like a CLAT aspirant" item and ticks the optional Bridge task if there is one. */
+export function logCaNote(n: { headline: string; learned: string; subject?: SubjectId; chapterId?: string }): void {
+  const day = today();
+  put("caNotes", { id: uid(), updatedAt: 0, date: day, headline: n.headline.trim(), learned: n.learned.trim(), subject: n.subject, chapterId: n.chapterId });
+  const task = get("tasks", `clat:${day}`);
+  if (task && task.status === "todo" && !task.chapterId) completeTask(task.id);
+}
+
+// ---------- answer-writing drills ----------
+
+export interface DrillSave {
+  questionId: string;
+  subject: SubjectId;
+  chapterId?: string;
+  marks: number;
+  secondsTaken: number;
+  rubric: DrillRubric;
+  photo?: Blob;
+}
+
+/** Records a drill, ticks today's drill task and lets a low score pull chapter confidence down. */
+export function saveDrill(d: DrillSave): string {
+  const id = uid();
+  const score = rubricScore(d.rubric);
+  put("drills", { id, updatedAt: 0, questionId: d.questionId, subject: d.subject, chapterId: d.chapterId, date: today(), marks: d.marks, secondsTaken: d.secondsTaken, rubric: d.rubric, score, hasPhoto: d.photo ? true : undefined });
+  if (d.photo) void blobPut(`drill:${id}`, d.photo);
+  if (d.chapterId && score < LOW_DRILL_SCORE) nudgeConfidence(d.chapterId, -1);
+  const task = get("tasks", `drill:${today()}`);
+  if (task && task.status === "todo") completeTask(task.id, Math.max(1, Math.round(d.secondsTaken / 60)));
+  else writeDayLog(today(), all("tasks"));
+  return id;
 }

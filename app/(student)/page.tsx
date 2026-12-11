@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { Checkin } from "@/components/today/Checkin";
+import { SundayCard } from "@/components/today/SundayCard";
 import { TaskRow } from "@/components/today/TaskRow";
 import { Button, Card, EmptyState, ProgressRing } from "@/components/ui";
 import { quoteFor } from "@/data/quotes";
@@ -99,6 +100,8 @@ function TodayPage() {
             day={day}
           />
         </div>
+
+        <SundayCard />
 
         {phase === "D" && (
           <Card className="border-accent bg-accent-bg">
