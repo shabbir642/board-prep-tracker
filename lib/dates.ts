@@ -75,3 +75,8 @@ export function isValidDay(s: unknown): s is Day {
 export function istInstant(day: Day, hour: number, minute = 0): number {
   return toUtcMs(day) + (hour * 60 + minute - IST_OFFSET_MIN) * 60_000;
 }
+
+/** Current time in ms. Event handlers use this so components stay free of direct clock reads. */
+export function nowMs(): number {
+  return Date.now();
+}

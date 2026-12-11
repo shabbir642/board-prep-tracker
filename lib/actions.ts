@@ -1,0 +1,346 @@
+"use client";
+
+// Everything she can do, in one place. Each action updates the store, then rebuilds the plan so
+// Today always reflects what is actually left.
+
+import { CHAPTERS, chapterById } from "@/data/chapters";
+import { CLAT_CHAPTER_IDS } from "@/data/clatLinks";
+import type { SubjectId } from "@/data/subjects";
+import { addDays, istDay, type Day } from "./dates";
+import { baseId, generatePlan, phaseOf, reflow, type HistoryTask, type PendingTest, type PlanConfig, type PlanInput, type PlanWarning } from "./planner";
+import { getSettings, setSetting } from "./settings";
+import { all, dropLocal, get, localGet, localSet, put, putMany } from "./store";
+import { STATUS_ORDER, type ChapterProgress, type ChapterStatus, type DayLog, type PlanTask, type SkipReason } from "./types";
+
+export function uid(): string {
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+export function today(): Day {
+  return istDay(Date.now());
+}
+
+// ---------- chapters ----------
+
+export function progressOf(chapterId: string): ChapterProgress {
+  const stored = get("chapters", chapterId);
+  if (stored) return stored;
+  const c = chapterById(chapterId);
+  const felt = c ? getSettings().feltPrepared[c.subject] : 3;
+  return { id: chapterId, updatedAt: 0, status: "not_started", confidence: felt ?? 3, notes: "" };
+}
+
+export function saveProgress(chapterId: string, patch: Partial<ChapterProgress>, opts: { replan?: boolean } = {}): void {
+  const cur = progressOf(chapterId);
+  const next: ChapterProgress = { ...cur, ...patch, id: chapterId };
+  next.confidence = Math.max(1, Math.min(5, Math.round(next.confidence)));
+  if (next.status !== "not_started" && !next.readOn) next.readOn = today();
+  if (next.status === "not_started") next.readOn = undefined;
+  put("chapters", next);
+  if (opts.replan !== false) replan();
+}
+
+function raiseStatus(chapterId: string, to: ChapterStatus): void {
+  const cur = progressOf(chapterId);
+  if (STATUS_ORDER.indexOf(cur.status) >= STATUS_ORDER.indexOf(to)) return;
+  saveProgress(chapterId, { status: to }, { replan: false });
+}
+
+/** Low scores pull confidence down a step so the chapter gets more revision slots. */
+export function nudgeConfidence(chapterId: string, delta: number): void {
+  const cur = progressOf(chapterId);
+  saveProgress(chapterId, { confidence: cur.confidence + delta }, { replan: false });
+}
+
+export function addWeakFix(chapterId: string, source: "paper" | "drill" | "test"): void {
+  const open = all("weakFixes").find((w) => w.chapterId === chapterId && !w.done);
+  if (open) return;
+  put("weakFixes", { id: uid(), updatedAt: 0, chapterId, since: today(), source });
+}
+
+// ---------- plan ----------
+
+export function planConfig(): PlanConfig {
+  const s = getSettings();
+  return {
+    planStart: s.planStart,
+    prepDeadline: s.prepDeadline,
+    firstExam: s.firstExam,
+    examDates: s.examDates,
+    hoursPerDay: s.hoursPerDay,
+    mocksPerSubject: s.mocksPerSubject,
+    lightDays: s.lightDays,
+    clat: s.clat,
+  };
+}
+
+export function buildPlanInput(day: Day, behind: boolean): PlanInput {
+  const s = getSettings();
+  const tasks = all("tasks");
+  const progress: PlanInput["progress"] = {};
+  for (const c of CHAPTERS) {
+    const p = progressOf(c.id);
+    progress[c.id] = { status: p.status, confidence: p.confidence, hidden: p.hidden, lowPriority: p.lowPriority, readOn: p.readOn };
+  }
+  const history: HistoryTask[] = tasks
+    .filter((t) => t.status !== "todo")
+    .map((t) => ({
+      id: t.id,
+      date: t.date,
+      kind: t.kind,
+      status: t.status,
+      chapterId: t.chapterId,
+      paperId: t.paperId,
+      subject: t.subject,
+      optional: t.optional,
+      minutes: t.minutes,
+      minutesSpent: t.minutesSpent,
+    }));
+  const papers = all("papers");
+  const writingAttempts: Record<string, number> = {};
+  for (const c of all("checklist")) if (c.kind === "writing") writingAttempts[c.key] = c.count;
+  return {
+    today: day,
+    config: { ...planConfig(), clat: s.clat },
+    chapters: CHAPTERS,
+    progress,
+    history,
+    attemptedPapers: papers.filter((p) => p.status !== "todo").map((p) => p.paperId),
+    checkedPapers: papers.filter((p) => p.status === "checked").map((p) => p.paperId),
+    pendingTests: localGet<PendingTest[]>("pendingTests", NO_TESTS),
+    weakFixes: all("weakFixes").filter((w) => !w.done).map((w) => ({ id: w.id, chapterId: w.chapterId, since: w.since })),
+    writingAttempts,
+    behind,
+    clatChapterIds: CLAT_CHAPTER_IDS,
+  };
+}
+const NO_TESTS: PendingTest[] = [];
+
+const countable = (t: PlanTask) => !t.optional && t.kind !== "exam";
+
+function sameTask(a: PlanTask, b: PlanTask): boolean {
+  return (
+    a.date === b.date &&
+    a.order === b.order &&
+    a.minutes === b.minutes &&
+    a.action === b.action &&
+    a.status === b.status &&
+    a.movedFrom === b.movedFrom &&
+    a.label === b.label &&
+    a.subject === b.subject &&
+    a.chapterId === b.chapterId
+  );
+}
+
+function writeDayLog(day: Day, tasks: PlanTask[], extra: Partial<DayLog> = {}): void {
+  const mine = tasks.filter((t) => t.date === day && countable(t));
+  const minutesBySubject: Partial<Record<SubjectId, number>> = {};
+  const addMin = (s: SubjectId | undefined, m: number) => {
+    if (s && m > 0) minutesBySubject[s] = (minutesBySubject[s] ?? 0) + m;
+  };
+  for (const t of tasks.filter((x) => x.date === day)) {
+    if (t.status === "done") addMin(t.subject, t.minutesSpent ?? t.minutes);
+    if (t.status === "partial") addMin(t.subject, t.minutesSpent ?? Math.round(t.minutes / 2));
+  }
+  for (const f of all("focus")) if (f.date === day && !f.taskId) addMin(f.subject, f.minutes);
+  const cur = get("dayLogs", day);
+  const next: DayLog = {
+    id: day,
+    updatedAt: cur?.updatedAt ?? 0,
+    date: day,
+    planned: mine.length,
+    plannedMinutes: mine.reduce((n, t) => n + t.minutes, 0),
+    done: mine.filter((t) => t.status === "done").length,
+    partial: mine.filter((t) => t.status === "partial").length,
+    skipped: mine.filter((t) => t.status === "skipped").length,
+    minutesBySubject,
+    hoursReported: cur?.hoursReported,
+    restDay: cur?.restDay,
+    lighter: getSettings().lightDays.includes(day) || undefined,
+    ...extra,
+  };
+  if (cur && JSON.stringify({ ...cur, updatedAt: 0 }) === JSON.stringify({ ...next, updatedAt: 0 })) return;
+  put("dayLogs", next);
+}
+
+export interface PlanNotice {
+  day: Day;
+  moved: number;
+  movedToToday: number;
+}
+
+/**
+ * Rebuilds the plan from her current state and merges it into the stored tasks.
+ * "rebaseline" also freezes the first-planned dates used for "chapters behind plan".
+ */
+export function replan(mode: "reflow" | "rebaseline" = "reflow"): void {
+  const s = getSettings();
+  if (!s.onboarded) return;
+  const day = today();
+  const stored = all("tasks");
+
+  // Record what was planned on days she missed, before those tasks move forward.
+  const missedDays = new Set(stored.filter((t) => t.status === "todo" && t.date < day && countable(t)).map((t) => t.date));
+  for (const d of missedDays) writeDayLog(d, stored);
+
+  const behindKey = `behind:${day}`;
+  const behind = localGet<boolean>(behindKey, false) || stored.some((t) => t.status === "todo" && t.date < day && countable(t) && t.kind !== "drill");
+  if (behind && !localGet<boolean>(behindKey, false)) localSet(behindKey, true);
+
+  const input = buildPlanInput(day, behind);
+  const fresh = generatePlan(input);
+  const merged = reflow(stored, fresh.tasks, day, Date.now());
+
+  const prev = new Map(stored.map((t) => [t.id, t]));
+  const changed = merged.tasks.filter((t) => {
+    const p = prev.get(t.id);
+    return !p || !sameTask(p, t);
+  });
+  const keepIds = new Set(merged.tasks.map((t) => t.id));
+  const gone = stored.filter((t) => !keepIds.has(t.id)).map((t) => t.id);
+  if (changed.length) putMany("tasks", changed, { sync: false, keepStamp: true });
+  if (gone.length) dropLocal("tasks", gone);
+
+  if (merged.moved > 0) localSet("planNotice", { day, moved: merged.moved, movedToToday: merged.movedToToday } satisfies PlanNotice);
+  localSet("planWarnings", fresh.warnings);
+
+  if (mode === "rebaseline" || !Object.keys(s.baseline).length) {
+    const baseline: Record<string, Day> = {};
+    for (const t of fresh.tasks) {
+      if (t.kind === "first_read" || t.kind === "practise" || t.kind === "mock") baseline[baseId(t.id)] = t.date;
+    }
+    setSetting("baseline", baseline);
+    setSetting("baselineAt", day);
+  }
+
+  writeDayLog(day, all("tasks"));
+}
+
+export function planWarnings(): PlanWarning[] {
+  return localGet<PlanWarning[]>("planWarnings", NO_WARNINGS);
+}
+const NO_WARNINGS: PlanWarning[] = [];
+
+// ---------- task actions ----------
+
+function applyCompletion(t: PlanTask): void {
+  if (t.chapterId) {
+    if (t.kind === "first_read") raiseStatus(t.chapterId, "read");
+    if (t.kind === "revise") raiseStatus(t.chapterId, "revised");
+    if (t.kind === "practise") raiseStatus(t.chapterId, "practised");
+  }
+  if (t.kind === "weak_fix") {
+    const id = baseId(t.id).replace(/^fix:/, "");
+    const w = get("weakFixes", id);
+    if (w) put("weakFixes", { ...w, done: true });
+  }
+  if (t.kind === "writing" && t.label && t.id.startsWith("write:")) bumpChecklist("writing", t.label, "english");
+  if (t.kind === "reading" && t.id.startsWith("readp:")) bumpChecklist("reading", "passages", "english", "Unseen passages done");
+  if (t.kind === "numericals" && t.label && t.id.startsWith("num:")) bumpChecklist("numericals", t.label, "economics");
+}
+
+export function bumpChecklist(kind: "writing" | "reading" | "numericals", key: string, subject: SubjectId, label = key, by = 1): void {
+  const id = `${kind}:${key}`;
+  const cur = get("checklist", id);
+  const count = Math.max(0, (cur?.count ?? 0) + by);
+  put("checklist", { id, updatedAt: 0, kind, subject, key, label, count, done: kind === "writing" ? count >= 3 : false, date: today() });
+}
+
+export function completeTask(id: string, minutesSpent?: number): void {
+  const t = get("tasks", id);
+  if (!t) return;
+  put("tasks", { ...t, status: "done", doneAt: Date.now(), minutesSpent: minutesSpent ?? t.minutesSpent, skipReason: undefined });
+  applyCompletion(t);
+  replan();
+}
+
+export function partialTask(id: string, minutesSpent?: number): void {
+  const t = get("tasks", id);
+  if (!t) return;
+  put("tasks", { ...t, status: "partial", doneAt: Date.now(), minutesSpent: minutesSpent ?? Math.round(t.minutes / 2), skipReason: undefined });
+  replan();
+}
+
+export function skipTask(id: string, reason: SkipReason): void {
+  const t = get("tasks", id);
+  if (!t) return;
+  put("tasks", { ...t, status: "skipped", doneAt: Date.now(), skipReason: reason });
+  replan();
+}
+
+export function undoTask(id: string): void {
+  const t = get("tasks", id);
+  if (!t || t.status === "todo") return;
+  if (t.status === "done" && t.kind === "first_read" && t.chapterId && progressOf(t.chapterId).status === "read") {
+    saveProgress(t.chapterId, { status: "not_started" }, { replan: false });
+  }
+  put("tasks", { ...t, status: "todo", doneAt: undefined, minutesSpent: undefined, skipReason: undefined });
+  replan();
+}
+
+// ---------- check-in ----------
+
+export interface CheckinInput {
+  hours?: number;
+  mood?: number;
+  sleepAt?: string;
+  wakeAt?: string;
+  hard?: string;
+  shareHard?: boolean;
+}
+
+export function saveCheckin(day: Day, c: CheckinInput): void {
+  put("checkins", { id: day, updatedAt: 0, date: day, mood: c.mood, sleepAt: c.sleepAt, wakeAt: c.wakeAt });
+  if (c.hard !== undefined) {
+    const id = `hard:${day}`;
+    if (c.hard.trim()) put("reflections", { id, updatedAt: 0, date: day, kind: "hard_today", text: c.hard.trim(), shared: !!c.shareHard });
+    else if (get("reflections", id)) put("reflections", { ...get("reflections", id)!, deleted: true });
+  }
+  writeDayLog(day, all("tasks"), { hoursReported: c.hours });
+}
+
+// ---------- lighter day, rest day ----------
+
+export function acceptLighterDay(): void {
+  const s = getSettings();
+  const day = today();
+  if (!s.lightDays.includes(day)) setSetting("lightDays", [...s.lightDays.filter((d) => d >= addDays(day, -30)), day]);
+  localSet(`lighter:${day}`, "accepted");
+  replan();
+}
+
+export function declineLighterDay(): void {
+  localSet(`lighter:${today()}`, "declined");
+}
+
+// ---------- onboarding and settings ----------
+
+export function finishOnboarding(): void {
+  setSetting("onboarded", true);
+  // Settings writes are synchronous in memory, so the plan can be built straight away.
+  replan("rebaseline");
+}
+
+export function resetPlan(): void {
+  dropLocal(
+    "tasks",
+    all("tasks").filter((t) => t.status === "todo").map((t) => t.id),
+  );
+  replan("rebaseline");
+}
+
+export function currentPhase(day: Day = today()) {
+  return phaseOf(day, planConfig());
+}
+
+/** Studied days, for the streak: any task done or partly done, focus time, or hours reported. */
+export function studiedDays(): Set<Day> {
+  const out = new Set<Day>();
+  for (const l of all("dayLogs")) {
+    if (l.done + l.partial > 0 || (l.hoursReported ?? 0) > 0) out.add(l.date);
+  }
+  for (const f of all("focus")) if (f.minutes >= 15) out.add(f.date);
+  for (const d of all("drills")) out.add(d.date);
+  return out;
+}
