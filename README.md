@@ -125,6 +125,45 @@ tests/       Vitest unit tests; tests/e2e holds the Playwright flow
 public/      icons and web app manifest
 ```
 
-## Status
+## Offline and installing
 
-Under active construction. This README is completed at hand-over.
+- Every screen is a static page that reads and writes a local database on the device
+  (IndexedDB). A service worker (`public/sw.js`) saves every screen and its code the first time
+  the app is opened online, and again after each new deployment.
+- With no internet she can open the app, tick tasks, run timers, do check-ins, attempt a test she
+  has already started and log papers. Changes are queued and sent when the connection returns.
+- Never stored by the service worker: anything under `/api` (her data, sign-in, answer photos)
+  and other websites (NCERT, CBSE links need internet).
+- Install: **Settings → Install on this device**, or the browser menu
+  (Samsung Internet: ☰ → Add to → Home screen; Chrome: ⋮ → Add to Home screen).
+- Timers are worked out from the saved start time, so locking the screen or closing the app does
+  not lose time. While a timer screen is open the app asks the tablet to keep the screen awake.
+- Icons are drawn by `node scripts/make-icons.mjs`.
+
+## Deploying (Vercel + Turso)
+
+1. Import the GitHub repo in Vercel (framework: Next.js, no build settings to change).
+2. In the Vercel project, add a **Turso** database from Storage / Marketplace. It sets
+   `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`. Tables are created on first use.
+3. Add `SETUP_CODE` (8+ characters) and `CRON_SECRET` (16+ characters) under
+   Settings → Environment Variables, then redeploy.
+4. Open the site on her tablet first and enter the setup code: the first device becomes the
+   Student. Then make an invite code in Settings for the Guardian's phone.
+
+Pushes to `main` deploy automatically. CI (`.github/workflows/ci.yml`) runs lint, unit tests, a
+production build and the Playwright flows on every push.
+
+## Checks
+
+- `npm test`: planner, priority, timers, streaks, reports, alerts, access rules, tests feature.
+- `npm run test:e2e`: (1) the app used with the network switched off; (2) Guardian sets a test →
+  she attempts it with a photo → the clock hands it in → he checks it → she sees the result, plus
+  the cron jobs, alerts and the weekly report.
+- Lighthouse (mobile, production build): Today 100 / 100 / 100 and onboarding 96 / 100 / 100 for
+  Performance / Accessibility / Best Practices.
+
+## Not in this version
+
+- Email: no magic-link sign-in, and the Sunday report and alerts are shown on the Guardian
+  dashboard instead of being emailed.
+- Web Push reminders. The daily reminder is a calendar file (.ics) she adds to her calendar.

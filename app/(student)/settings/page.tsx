@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { InstallCard } from "@/components/Pwa";
 import { FocusSetupGuide } from "@/components/FocusSetupGuide";
 import { Button, Card, PageTitle, inputClass } from "@/components/ui";
 import { DEFAULT_DATES, OFFICIAL_LINKS, SUBJECTS, type SubjectId } from "@/data/subjects";
@@ -271,6 +272,7 @@ function SettingsPage() {
           <PlanSettings />
           <Devices brotherName={s.brotherName} />
           <Backup />
+          <InstallCard />
         </div>
 
         <div className="min-w-0 space-y-3">
