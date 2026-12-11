@@ -30,6 +30,8 @@ describe("drill question bank", () => {
     expect(matchChapter("Money and Banking", "economics", CHAPTERS)).toBe("eco-money-banking");
     expect(matchChapter("eco-budget", "economics", CHAPTERS)).toBe("eco-budget");
     expect(matchChapter("International Trade", "geography", CHAPTERS)).toBeUndefined(); // World or India? Left untagged.
+    expect(matchChapter("International Trade (India)", "geography", CHAPTERS)).toBe("geo-trade-india");
+    expect(matchChapter("international trade (world)", "geography", CHAPTERS)).toBe("geo-trade-world");
     expect(matchChapter("", "history", CHAPTERS)).toBeUndefined();
   });
 

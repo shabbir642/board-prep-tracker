@@ -44,6 +44,10 @@ export function matchChapter(name: string, subject: SubjectId, chapters: Chapter
   const pool = chapters.filter((c) => c.subject === subject);
   const direct = pool.find((c) => c.id === name);
   if (direct) return direct.id;
+  // The full title, brackets and all, settles twins such as "International Trade (World)" / "(India)".
+  const plain = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
+  const titled = pool.filter((c) => plain(c.title) === plain(name));
+  if (titled.length === 1) return titled[0].id;
   const n = norm(name);
   if (!n) return undefined;
   // Two chapters can share a name ("International Trade", World and India): then leave it untagged.
@@ -63,6 +67,16 @@ export function matchChapter(name: string, subject: SubjectId, chapters: Chapter
 }
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+
+/** Short, stable fingerprint of a question's wording (FNV-1a, ignoring case and punctuation). */
+function hashText(text: string): string {
+  let h = 0x811c9dc5;
+  for (const ch of text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()) {
+    h ^= ch.charCodeAt(0);
+    h = Math.imul(h, 0x01000193);
+  }
+  return (h >>> 0).toString(36);
+}
 const pick = (o: Record<string, unknown>, keys: string[]) => keys.map((k) => o[k]).find((v) => v !== undefined && v !== null);
 
 /**
@@ -70,7 +84,17 @@ const pick = (o: Record<string, unknown>, keys: string[]) => keys.map((k) => o[k
  * another tool; rows that can't be understood are dropped rather than guessed.
  */
 export function normaliseSeed(raw: unknown, chapters: ChapterSeed[]): DrillQuestion[] {
-  const list = Array.isArray(raw) ? raw : Array.isArray((raw as { questions?: unknown })?.questions) ? (raw as { questions: unknown[] }).questions : [];
+  // Three shapes are accepted: a plain list, { questions: [...] }, or one list per subject
+  // ({ "History": [...], "Economics": [...] }, the shape of the real past-paper file).
+  const list: unknown[] = Array.isArray(raw)
+    ? raw
+    : Array.isArray((raw as { questions?: unknown })?.questions)
+      ? (raw as { questions: unknown[] }).questions
+      : raw && typeof raw === "object"
+        ? Object.entries(raw as Record<string, unknown>).flatMap(([group, rows]) =>
+            Array.isArray(rows) ? rows.map((r) => (r && typeof r === "object" && !("subject" in r) ? { ...r, subject: group } : r)) : [],
+          )
+        : [];
   const out: DrillQuestion[] = [];
   const seen = new Set<string>();
   list.forEach((row, i) => {
@@ -81,9 +105,11 @@ export function normaliseSeed(raw: unknown, chapters: ChapterSeed[]): DrillQuest
     if (!subject || text.length < 5) return;
     const marksRaw = Number(pick(o, ["marks", "estimatedMarks", "estMarks", "mark"]));
     const marks = Number.isFinite(marksRaw) && marksRaw >= 1 && marksRaw <= 10 ? Math.round(marksRaw) : 3;
-    const papersRaw = pick(o, ["papers", "appearedIn", "sources", "paper"]);
+    const papersRaw = pick(o, ["papers", "askedIn", "appearedIn", "sources", "paper"]);
     const papers = Array.isArray(papersRaw) ? papersRaw.map((p) => String(p)) : typeof papersRaw === "string" && papersRaw ? [papersRaw] : [];
-    let id = str(pick(o, ["id", "qid"])) || `${subject}-${i + 1}`;
+    // No id in the file: make one from the words, so it stays the same if the file is reordered
+    // or grows. Her drill history and any chapter she re-tags hang off this id.
+    let id = str(pick(o, ["id", "qid"])) || `${subject}-${hashText(text)}`;
     if (seen.has(id)) id = `${id}-${i + 1}`;
     seen.add(id);
     const chapterName = str(pick(o, ["chapterId", "chapter", "chapterTitle", "topic"]));

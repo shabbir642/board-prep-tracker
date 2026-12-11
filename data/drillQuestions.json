@@ -1,1 +1,1306 @@
-[]
+{
+ "_about": "Real questions from CBSE Class 12 board papers 2024-2026 (all sets), auto-extracted and auto-tagged by chapter. estimatedMarks is a guess from the wording. repeatedAcrossYears=true means a similar question appeared in more than one year.",
+ "History": [
+  {
+   "subject": "History",
+   "chapter": "An Imperial Capital: Vijayanagara",
+   "question": "Examine the factors for the rise and decline of the Vijayanagara empire",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (61/5)",
+    "2025 (61/2)",
+    "2026 (61/3)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "History",
+   "chapter": "Peasants, Zamindars and the State",
+   "question": "Examine the role played by women in agrarian society during the Mughal period",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2025 (61/2)",
+    "2025 (61/6)",
+    "2025 (61/7)",
+    "2026 (61/1)",
+    "2026 (61/2)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "History",
+   "chapter": "Colonialism and the Countryside",
+   "question": "How did the British exploit the Ryots in the Ryotwari system ? Explain with examples",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2025 (61/4)",
+    "2025 (61/7)",
+    "2026 (61/5)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "History",
+   "chapter": "Thinkers, Beliefs and Buildings",
+   "question": "Describe the growth of Puranic Hinduism in ancient India",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2025 (61/6)",
+    "2026 (61/1)",
+    "2026 (61/5)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "History",
+   "chapter": "Colonialism and the Countryside",
+   "question": "Analyse any three causes of conflict between the Santhals and Paharias during the 18th century. How did the rebel proclamation of 1857 show unity ? Explain. (Long-Answer Type Questions)",
+   "estimatedMarks": 3,
+   "askedIn": [
+    "2024 (61/1)",
+    "2026 (61/3)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "History",
+   "chapter": "Framing the Constitution",
+   "question": "Examine different arguments put forward by the members of the Constituent Assembly for a strong Centre. (Long-Answer Type Questions)",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (61/4)",
+    "2026 (61/5)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "History",
+   "chapter": "Bricks, Beads and Bones (Harappan Civilisation)",
+   "question": "Examine the major contribution of John Marshall as Director General of Archaeological Survey of India",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (61/4)",
+    "2026 (61/1)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "History",
+   "chapter": "Bricks, Beads and Bones (Harappan Civilisation)",
+   "question": "Explain how the archaeologists have been able to reconstruct dietary practices and agricultural techniques of the Harappans",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (61/5)",
+    "2026 (61/2)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "History",
+   "chapter": "An Imperial Capital: Vijayanagara",
+   "question": "Examine the distinctive features of the Vijayanagara fortifications that reflected the strength of the empire",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (61/1)",
+    "2026 (61/3)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "History",
+   "chapter": "Rebels and the Raj (Revolt of 1857)",
+   "question": "Explain the rumours that spread before the Revolt of 1857 across various regions of India",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2025 (61/2)",
+    "2026 (61/2)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "History",
+   "chapter": "Framing the Constitution",
+   "question": "Explain the role of B.R. Ambedkar in the Constituent Assembly. (Long Answer type Questions)",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2025 (61/1)",
+    "2026 (61/1)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "History",
+   "chapter": "Mahatma Gandhi and the Nationalist Movement",
+   "question": "Examine the causes and events of Quit India Movement",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (61/1)",
+    "2026 (61/4)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "History",
+   "chapter": "Through the Eyes of Travellers",
+   "question": "Mention any one difference between Mughal & European landownership",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2025 (61/1)",
+    "2026 (61/2)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "History",
+   "chapter": "Through the Eyes of Travellers",
+   "question": "Examine Bernier’s opinion on the question of land ownership in Mughal India and how were the western economists influenced by Bernier’s description",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (61/4)",
+    "2025 (61/2)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "History",
+   "chapter": "Peasants, Zamindars and the State",
+   "question": "Describe the role of village artisans in the Mughal era",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (61/4)",
+    "2025 (61/2)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "History",
+   "chapter": "Mahatma Gandhi and the Nationalist Movement",
+   "question": "Examine the role of Gandhiji after the freedom of India",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2025 (61/1)",
+    "2025 (61/6)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "History",
+   "chapter": "Rebels and the Raj (Revolt of 1857)",
+   "question": "Why did the rebel proclamations in 1857 appeal for unity to all Critically examine the Fifth Report of 1813. (Long-Answer Type Questions)",
+   "estimatedMarks": 6,
+   "askedIn": [
+    "2024 (61/1)",
+    "2024 (61/5)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "History",
+   "chapter": "Kinship, Caste and Class",
+   "question": "Describe the examples which show that Brahmanical ideas on kinship, marriage and ruling lineage were not universally followed during the early historical period in India",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2026 (61/4)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "History",
+   "chapter": "Bhakti-Sufi Traditions",
+   "question": "Explain why the traditions set by Baba Guru Nanak Dev Ji in 15th century are significant and prevailing till date",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2026 (61/2)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "History",
+   "chapter": "Thinkers, Beliefs and Buildings",
+   "question": "Describe the main ideas of Jainism along with its spread across India in the ancient period",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2026 (61/5)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "History",
+   "chapter": "Bhakti-Sufi Traditions",
+   "question": "Why is Meera Bai considered one of the great saints of the Bhakti Movement ? Explain",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2026 (61/2)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "History",
+   "chapter": "Kinship, Caste and Class",
+   "question": "Explain the difference between the social category of ‘Jati’ and ‘Varna’ in the ancient India",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2026 (61/2)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  }
+ ],
+ "Political Science": [
+  {
+   "subject": "Political Science",
+   "chapter": "Environment and Natural Resources",
+   "question": "Explain any four steps taken by the Government of India to save the environment from degradation",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (59/1)",
+    "2024 (59/3)",
+    "2025 (59/4)",
+    "2026 (59/2)",
+    "2026 (59/5)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Political Science",
+   "chapter": "Contemporary Centres of Power",
+   "question": "Analyse any four reasons that make the European Union an influential regional organisation",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (59/2)",
+    "2025 (59/4)",
+    "2025 (59/6)",
+    "2026 (59/4)",
+    "2026 (59/5)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Political Science",
+   "chapter": "Environment and Natural Resources",
+   "question": "Examine any four environmental concerns that have influenced the global politics",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (59/1)",
+    "2025 (59/4)",
+    "2025 (59/6)",
+    "2026 (59/2)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Political Science",
+   "chapter": "Security in the Contemporary World",
+   "question": "Describe any four consequences of the partition of British India",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (59/1)",
+    "2024 (59/2)",
+    "2025 (59/4)",
+    "2026 (59/4)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Political Science",
+   "chapter": "The End of Bipolarity",
+   "question": "Describe any four changes that occurred in the world after the end of the Cold War",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (59/4)",
+    "2025 (59/4)",
+    "2026 (59/5)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Political Science",
+   "chapter": "The End of Bipolarity",
+   "question": "Highlight any four effects of the shock therapy after the disintegration of the Soviet Union",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (59/1)",
+    "2024 (59/2)",
+    "2026 (59/1)",
+    "2026 (59/3)",
+    "2026 (59/4)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Political Science",
+   "chapter": "Recent Developments in Indian Politics",
+   "question": "Describe any four issues on which a broad agreement has emerged among most of the political parties in India",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (59/2)",
+    "2024 (59/4)",
+    "2026 (59/1)",
+    "2026 (59/4)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Political Science",
+   "chapter": "Politics of Planned Development",
+   "question": "Highlight any two fundamental differences between the First Five Year Plan and the Second Five Year Plan",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2024 (59/1)",
+    "2024 (59/2)",
+    "2026 (59/3)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Political Science",
+   "chapter": "Challenges to and Restoration of the Congress System",
+   "question": "Explain any two major reasons for the split in the Congress party after the 1967 elections",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2025 (59/4)",
+    "2025 (59/5)",
+    "2026 (59/5)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Political Science",
+   "chapter": "Recent Developments in Indian Politics",
+   "question": "Explain any two benefits of coalition governments formed after 1989",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2024 (59/2)",
+    "2024 (59/4)",
+    "2026 (59/5)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Political Science",
+   "chapter": "India's External Relations",
+   "question": "Analyse the impact of Chinese invasion on India in 1962",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (59/2)",
+    "2025 (59/4)",
+    "2025 (59/5)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Political Science",
+   "chapter": "International Organisations",
+   "question": "Describe any four steps suggested by the heads of all the member states in 2005, to be taken to make the United Nations more relevant in the changing context",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2025 (59/4)",
+    "2026 (59/5)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Political Science",
+   "chapter": "Era of One-Party Dominance",
+   "question": "Highlight any two features of the nature of the Congress party as a social and ideological coalition",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2024 (59/3)",
+    "2026 (59/5)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Political Science",
+   "chapter": "Contemporary Centres of Power",
+   "question": "Explain any four policies adopted by China to accelerate its economic growth",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2025 (59/7)",
+    "2026 (59/2)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Political Science",
+   "chapter": "Era of One-Party Dominance",
+   "question": "Why was Congress known as a rainbow-like coalition by the time of independence ? Highlight the reason",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2025 (59/4)",
+    "2026 (59/4)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Political Science",
+   "chapter": "Regional Aspirations",
+   "question": "Describe any three important happenings of the Secessionist Movement in Mizoram",
+   "estimatedMarks": 3,
+   "askedIn": [
+    "2025 (59/4)",
+    "2026 (59/4)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Political Science",
+   "chapter": "The Crisis of the Democratic Order",
+   "question": "Explain any two effects of the National Emergency declared in June",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2024 (59/3)",
+    "2026 (59/3)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Political Science",
+   "chapter": "International Organisations",
+   "question": "Explain any four parameters of the proposed criteria for a country to be a new member of the UN Security Council",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (59/1)",
+    "2025 (59/5)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Political Science",
+   "chapter": "Challenges of Nation Building",
+   "question": "Describe the events that led to the accession of Hyderabad into the Union of India",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (59/2)",
+    "2025 (59/2)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Political Science",
+   "chapter": "Regional Aspirations",
+   "question": "Explain any three challenges which India faced at the time of independence. Assess the reasons for the Dravidian Movement and its outcomes",
+   "estimatedMarks": 3,
+   "askedIn": [
+    "2025 (59/4)",
+    "2025 (59/7)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Political Science",
+   "chapter": "The Crisis of the Democratic Order",
+   "question": "Explain any two lessons learnt from the emergency imposed in",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2025 (59/4)",
+    "2025 (59/6)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Political Science",
+   "chapter": "Security in the Contemporary World",
+   "question": "Explain any three components of traditional security policy",
+   "estimatedMarks": 3,
+   "askedIn": [
+    "2025 (59/4)",
+    "2025 (59/5)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  }
+ ],
+ "Geography": [
+  {
+   "subject": "Geography",
+   "chapter": "Geographical Perspective on Selected Issues",
+   "question": "Why is urban waste disposal becoming a serious problem in India ? Suggest measures to solve this problem",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (64/1)",
+    "2025 (64/4)",
+    "2026 (64/4)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Geography",
+   "chapter": "The World Population",
+   "question": "Describe the use of ‘demographic transition theory’ and explain its different stages",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (64/2)",
+    "2025 (64/2)",
+    "2026 (64/5)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Geography",
+   "chapter": "The World Population",
+   "question": "Analyse the factors affecting the population change in the world",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (64/3)",
+    "2025 (64/7)",
+    "2026 (64/5)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Geography",
+   "chapter": "Human Settlements (India)",
+   "question": "Explain the main characteristics of hamleted rural settlements in India. Question nos. 24 to 28 are Long Answer Type Questions",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (64/3)",
+    "2026 (64/1)",
+    "2026 (64/3)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Geography",
+   "chapter": "Primary Activities",
+   "question": "Analyse the main features of extensive commercial grain cultivation in the world",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (64/1)",
+    "2024 (64/2)",
+    "2025 (64/6)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Geography",
+   "chapter": "International Trade (India)",
+   "question": "Analyse the changing pattern of export composition in India between 2009 to 2017",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2025 (64/5)",
+    "2026 (64/4)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Geography",
+   "chapter": "International Trade (World)",
+   "question": "Explain the main characteristics of Mumbai sea port and its hinterland. Questions no. 24 to 28 are Long Answer Type Questions",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (64/1)",
+    "2025 (64/6)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Geography",
+   "chapter": "Primary Activities",
+   "question": "Analyse the main features of plantation agriculture in the world",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (64/1)",
+    "2025 (64/6)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Geography",
+   "chapter": "Human Settlements (India)",
+   "question": "Describe any three characteristics of clustered settlements in India",
+   "estimatedMarks": 3,
+   "askedIn": [
+    "2024 (64/2)",
+    "2024 (64/3)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Geography",
+   "chapter": "Secondary Activities",
+   "question": "Examine the socio-economic benefits derived from the ‘Integrated Tribal Development Project’ in Bharmaur Region. Classify industries on the basis of size and explain the significance of manufacturing industries",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2026 (64/5)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Geography",
+   "chapter": "Geographical Perspective on Selected Issues",
+   "question": "How do soil fertility and socio-cultural factors influence the distribution of the world population ? Explain with examples. Explain the causes of air pollution and suggest any three measures to overcome it",
+   "estimatedMarks": 3,
+   "askedIn": [
+    "2026 (64/2)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Geography",
+   "chapter": "Tertiary and Quaternary Activities",
+   "question": "Define the term ‘digital divide’. Explain the difference of digital divide between developed and developing countries. Explain the benefits of the Indira Gandhi Canal in its command area",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2026 (64/4)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Geography",
+   "chapter": "Planning and Sustainable Development",
+   "question": "Explain the benefits to the Bharmaur region through the implementation of the Integrated Tribal Development Project. Analyse the changing pattern of export composition in India between 2009 to 2017",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2026 (64/4)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Geography",
+   "chapter": "International Trade (World)",
+   "question": "Explain the significance of iron-ore as industrial raw material and describe its distribution in India. Analyse the importance of Indian seaports in the development of international trade",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2026 (64/1)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Geography",
+   "chapter": "International Trade (India)",
+   "question": "Explain the significance of the ‘Volga river waterway’. Explain the increasing pattern of exports of manufactured goods in India. Question nos. 24 to 28 are Long Answer Type Questions",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2026 (64/5)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Geography",
+   "chapter": "Land Resources and Agriculture",
+   "question": "Examine the various problems of Indian agriculture. Explain the increase in agricultural output and improvement in technology since independence in India",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2026 (64/3)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Geography",
+   "chapter": "Secondary Activities",
+   "question": "Why are manufacturing industries necessary ? Classify industries on the basis of ownership and explain them. Explain the main features of India’s national water policy",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2026 (64/5)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Geography",
+   "chapter": "Tertiary and Quaternary Activities",
+   "question": "Analyse the changing pattern of import composition in India between 2009 to 2017. Define the term ‘outsourcing’. Explain the benefits of outsourcing for developing countries",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2026 (64/4)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Geography",
+   "chapter": "Land Resources and Agriculture",
+   "question": "Examine the various problems of Indian agriculture. Explain the geographical requirements of cotton cultivation and its production in India",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2026 (64/3)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Geography",
+   "chapter": "Human Development",
+   "question": "Explain the concept of ‘empowerment’ as a pillar of human development. Question nos. 24 to 28 are Long Answer Type Questions",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2026 (64/4)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Geography",
+   "chapter": "Human Development",
+   "question": "Examine the importance of ‘empowering people’ as a pillar of ‘human development’",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2026 (64/1)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Geography",
+   "chapter": "Water Resources",
+   "question": "Explain the classification of industries on the basis of raw materials with examples. Explain the importance of rainwater harvesting in watershed management in India",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2025 (64/6)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  }
+ ],
+ "Economics": [
+  {
+   "subject": "Economics",
+   "chapter": "National Income and Related Aggregates",
+   "question": "Explain any two precautions to be kept in mind while estimating National Income by the Value Added method",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2025 (58/4)",
+    "2025 (58/5)",
+    "2026 (58/4)"
+   ],
+   "repeatedAcrossYears": true,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Economics",
+   "chapter": "Comparative Development: India, China, Pakistan",
+   "question": "Explain the Great Leap Forward campaign initiated by China",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2026 (58/2)",
+    "2026 (58/4)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Economics",
+   "chapter": "Environment and Sustainable Development",
+   "question": "Describe briefly the importance of micro-credit programmes in Rural India. State any one strategy involved in attaining sustainable development in India",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2025 (58/4)",
+    "2025 (58/5)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Economics",
+   "chapter": "Comparative Development: India, China, Pakistan",
+   "question": "Explain the likely impact of implementation of ‘Exports Promotion Scheme’ of Government of India on the Balance of Payment (BoP) of the country. (Keeping other factors constant) State the meaning of Trade Surplus",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2026 (58/2)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Economics",
+   "chapter": "National Income and Related Aggregates",
+   "question": "“If in a locality a new park is developed by the Municipal Corporation, it will have some external effects.” State one example of each type of externality with valid explanation. Explain the components of ‘Net Factor Income from abroad’",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2026 (58/3)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Economics",
+   "chapter": "Human Capital Formation",
+   "question": "Critically appraise the Industrial Licensing policy initiated by the government during the planning period of India. Describe the role of government in improving the efficiency of human capital formation in India",
+   "estimatedMarks": 6,
+   "askedIn": [
+    "2026 (58/3)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Economics",
+   "chapter": "Determination of Income and Employment",
+   "question": "Explain the process of working of Investment Multiplier, for a hypothetical economy with Marginal Propensity to Consume (MPC) as 08 and Incremental Investment as ₹ 2,000 crore",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2026 (58/4)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Economics",
+   "chapter": "Indian Economy on the Eve of Independence",
+   "question": "Explain the main objectives and impacts of land settlement policies implemented under the British government rule",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2026 (58/2)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Economics",
+   "chapter": "Indian Economy on the Eve of Independence",
+   "question": "State and explain any two changes which were observed in India’s occupational structure during the British Rule",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2026 (58/1)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Economics",
+   "chapter": "Employment: Growth, Informalisation",
+   "question": "Distinguish between formal and informal sector with suitable examples. Define worker population ratio with its significance",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2026 (58/3)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Economics",
+   "chapter": "Determination of Income and Employment",
+   "question": "Explain the adjustment mechanism, if in an economy, ex-ante Aggregate Demand (AD) is more than ex-ante Aggregate Supply (AS)",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2026 (58/4)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Economics",
+   "chapter": "Indian Economy 1950-1990",
+   "question": "Explain the Planning objective of “Growth with Equity”",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2026 (58/5)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Economics",
+   "chapter": "Employment: Growth, Informalisation",
+   "question": "Distinguish between formal and informal sector of employment with the help of suitable examples",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2026 (58/2)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Economics",
+   "chapter": "Rural Development",
+   "question": "Define organic farming. State any two benefits of organic farming. Explain the steps taken by the government to promote organic products. Explain any two similar developmental strategies followed by India and Pakistan in post 1947 era. State and discuss any two reasons for slow economic growth in Pakistan",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2025 (58/7)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Economics",
+   "chapter": "Liberalisation, Privatisation and Globalisation",
+   "question": "Discuss briefly, causes and consequences of the tax reforms initiated during economic reforms in India. Give one example each of a Navratna and a Maharatna company in the public sector in India",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2025 (58/5)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Economics",
+   "chapter": "Balance of Payments and Exchange Rate",
+   "question": "Discuss briefly the foreign exchange reforms undertaken by the Government of India in the post 1991 period. Distinguish between Tariffs and Quotas",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2025 (58/4)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Economics",
+   "chapter": "Indian Economy 1950-1990",
+   "question": "Elaborate the role of land ceiling as an institutional reform in agricultural sector during the planning period of India",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2025 (58/7)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Economics",
+   "chapter": "Balance of Payments and Exchange Rate",
+   "question": "Distinguish between Balance of Payments and Balance of Trade. Define Current Account Surplus",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2025 (58/7)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Economics",
+   "chapter": "Human Capital Formation",
+   "question": "Distinguish between human capital and physical capital. Define Sustainable Development",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2025 (58/5)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Economics",
+   "chapter": "Government Budget and the Economy",
+   "question": "Distinguish between direct tax and indirect tax with the help of suitable examples. Explain the redistribution of income Government Budget. objective of the",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2024 (58/2)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Economics",
+   "chapter": "Rural Development",
+   "question": "Mention any two examples of diversification activities in the non-agro processing industries",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2024 (58/1)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "Economics",
+   "chapter": "Liberalisation, Privatisation and Globalisation",
+   "question": "Explain how, Goods and Services Tax (GST) has simplified the multiplicity of taxes on goods and services. 4 32. Describe the path of developmental initiatives taken by Pakistan for its economic development",
+   "estimatedMarks": 4,
+   "askedIn": [
+    "2025 (58/1)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  }
+ ],
+ "English Core": [
+  {
+   "subject": "English Core",
+   "chapter": "Flamingo: Deep Water",
+   "question": "Lack of realisation and the casual attitude of the people of Alsace led to the loss of their mother tongue. In contrast, Douglas’s understanding of his fear of water and its impact urged him to overcome his handicap and emerge as a successful person. Analyse ‘The Last Lesson’ and ‘Deep Water’ in the light of the above comparison",
+   "estimatedMarks": 6,
+   "askedIn": [
+    "2026 (1/4)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "English Core",
+   "chapter": "Flamingo: Deep Water",
+   "question": "Analyse the portrayal of fear and freedom in ‘Deep Water’ and ‘Aunt Jennifer’s Tigers’",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2026 (1/3)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "English Core",
+   "chapter": "Writing: Notice",
+   "question": "Write a notice to inform the house owners in your society about re-laying of the main sewage pipe running through the colony. Mention the temporary restrictions and the duration of the maintenance work. You are Saheb/Sahiba, Secretary, Goodwill Society, Sector 8, Tara Bagh",
+   "estimatedMarks": 3,
+   "askedIn": [
+    "2024 (1/1)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "English Core",
+   "chapter": "Flamingo: Lost Spring",
+   "question": "e cause of the peasants and raise his voice against injustice. The bangle makers were a stark contrast and accepted their plight of oppression because of tradition and caste. Write a comparative analysis of the two different attitudes towards unjust domination",
+   "estimatedMarks": 6,
+   "askedIn": [
+    "2024 (1/1)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "English Core",
+   "chapter": "Flamingo: The Interview",
+   "question": "Umberto Eco (The Interview) has a talk with Danny Casey from the story Danny, being a football prodigy, feels his popularity may affect his game as he can t devote much time to it. What advice will Umberto Eco give Danny about time management ? Write a paragraph on the interaction between the two and the advice given by Umberto Eco",
+   "estimatedMarks": 6,
+   "askedIn": [
+    "2024 (1/3)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "English Core",
+   "chapter": "Flamingo: The Last Lesson",
+   "question": "‘The Last Lesson’ and ‘The Interview’ highlight the importance of language in one’s life. Comment with reference to the given texts",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2026 (1/2)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "English Core",
+   "chapter": "Poem: A Thing of Beauty",
+   "question": "How is the transient nature of beauty and life portrayed in the poems ‘My Mother at Sixty Six’ and ‘A Thing of Beauty’ ?",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2026 (1/1)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "English Core",
+   "chapter": "Poem: A Thing of Beauty",
+   "question": "V1 Page 9 of 16 ~ P.T.O. De ae iO} (B) A thing of beauty is a joy forever Its loveliness increases, it will never pass into nothingness; but will keep A bower quiet for us, and a sleep Full of sweet dreams, and health, and quiet breathing, Therefore, on every morrow are we wreathing A flowery band to bind us to the earth. (A Thing of Beauty) @)_ By the phrase ‘joy forever’ the poet refers to things",
+   "estimatedMarks": 6,
+   "askedIn": [
+    "2025 (1/1)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "English Core",
+   "chapter": "Poem: Aunt Jennifer's Tigers",
+   "question": "Aunt Jennifer from Adrienne Rich’s poem ‘Aunt Jennifer’s Tigers’ and Gandhi from ‘Indigo’ struggle against oppression to fight for freedom, even though the contexts are different. Discuss",
+   "estimatedMarks": 6,
+   "askedIn": [
+    "2026 (1/5)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "English Core",
+   "chapter": "Poem: Aunt Jennifer's Tigers",
+   "question": "Illustrate how symbols and images in and Aunt Jennifer and emotional landscapes",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2025 (1/7)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "English Core",
+   "chapter": "Poem: My Mother at Sixty-six",
+   "question": "My Mother at Sixty-six by Adrienne Rich explore the themes of pain and conflict. Explain",
+   "estimatedMarks": 2,
+   "askedIn": [
+    "2025 (1/6)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "English Core",
+   "chapter": "Poem: My Mother at Sixty-six",
+   "question": "… but soon put that thought away, and looked out at Young Trees sprinting, the merry children spilling out of their homes, but after the airport’s security check, standing a few yards away, I looked again at her, wan, pale as a late winter’s moon and felt that old familiar ache, my childhood’s fear, (My Mother at Sixty-six) Select the correct option. The impact of ‘merry children’ on poet’s mind _________",
+   "estimatedMarks": 6,
+   "askedIn": [
+    "2024 (1/5)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "English Core",
+   "chapter": "Vistas: Journey to the End of the Earth",
+   "question": "How did Tishani Doshi’s visit to Antartica as part of the Students on Ice Programme make her realise the importance of preserving the Earth ? (Journey to the End of the Earth) 1/2/1 Page 15 of 16 ~ De ee wer Page 16 of 16 ~ Dl",
+   "estimatedMarks": 6,
+   "askedIn": [
+    "2025 (1/2)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "English Core",
+   "chapter": "Vistas: Memories of Childhood",
+   "question": "nd heard them gnaw off one of my thick braids. Then I lost my spirit. This episode highlighted the indignity meted out to Zitkala-Sa. Support your answer with evidence from the text. (Memories of Childhood)",
+   "estimatedMarks": 6,
+   "askedIn": [
+    "2026 (1/5)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "English Core",
+   "chapter": "Vistas: Memories of Childhood",
+   "question": "autobiographical episodes of and Bama. They both come from marginalized communities, and look back on their childhood to reflect on their relationships with mainstream culture. Elaborate",
+   "estimatedMarks": 6,
+   "askedIn": [
+    "2025 (1/6)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "English Core",
+   "chapter": "Vistas: On the Face of It",
+   "question": "Attempt ANY TWO of the following three questions, in 40-50 words each : 2  2 = 4 How is the ‘Student on Ice Programme’, a step towards the future ? (Journey to the End of the Earth) How did Dr. Sadao’s father’s upbringing impact his values and choices later in life ? (The Enemy) (iii) Why does Mr. Lamb tell Derry to shift his focus from his own scarred face to the world around him ? (On the Face of It)",
+   "estimatedMarks": 6,
+   "askedIn": [
+    "2026 (1/2)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "English Core",
+   "chapter": "Vistas: On the Face of It",
+   "question": "Mr. Lamb’s influence on Derry, saved Derry from his life of frustration and alienation. Substantiate the above statement, citing evidences from the text ‘On The Face Of It’",
+   "estimatedMarks": 6,
+   "askedIn": [
+    "2026 (1/4)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "English Core",
+   "chapter": "Writing: Article / Report",
+   "question": "“that if the man were whole I could turn him over to the Police ….. . But since he is wounded” (The Enemy) The above statement clearly displays Dr. Sadao’s commitment to his profession and compassion. Write an article in appreciation of Dr. Sadao’s professional ethics and his ability to rise above prejudices. You may begin like this. Dr. Sadao proved himself to be a man with great humanitarian values ……",
+   "estimatedMarks": 5,
+   "askedIn": [
+    "2024 (1/5)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "English Core",
+   "chapter": "Vistas: The Enemy",
+   "question": "After having escaped from Japan with the help of Dr. Sadao, Tom (the prisoner of war) writes an article highlighting how Sadao’s actions demonstrated the importance of humanity and living in harmony. (The Enemy) You may begin like this : Humanity is a value that binds us together ……",
+   "estimatedMarks": 6,
+   "askedIn": [
+    "2024 (1/5)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "English Core",
+   "chapter": "Writing: Article / Report",
+   "question": "The boy drank the milk of an English cow, was brought up by an English nanny, tutored in English …… (The Tiger King) You realise that western influence on Indian culture is deep rooted since the days of Tiger King. Write an article using material from the text, on the pros and cons of western influence on Indian society. You may begin like this …… Indian’s exposure to English language and western influence ……",
+   "estimatedMarks": 5,
+   "askedIn": [
+    "2024 (1/5)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "English Core",
+   "chapter": "Vistas: The Tiger King",
+   "question": "The story The Tiger King is a satire on the conceit of those in power. How does the author employ the literary device of dramatic irony in the story ? (The Tiger King)",
+   "estimatedMarks": 6,
+   "askedIn": [
+    "2024 (1/2)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  },
+  {
+   "subject": "English Core",
+   "chapter": "Writing: Invitation / Reply",
+   "question": "You have been invited to give away the prizes for excellence in sports to the students of Mayfair Public School, Joshpur. Unfortunately, you have committed to be the Chief Guest at an inaugural function of a sports city centre. Write a formal reply to the Principal of Mayfair Public School expressing your inability to attend as you have another commitment. You are Gayatri/Ganesh",
+   "estimatedMarks": 3,
+   "askedIn": [
+    "2026 (1/5)"
+   ],
+   "repeatedAcrossYears": false,
+   "note": "chapter tag and marks are estimates; verify"
+  }
+ ]
+}
