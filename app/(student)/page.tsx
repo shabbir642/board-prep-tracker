@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import { Checkin } from "@/components/today/Checkin";
 import { SundayCard } from "@/components/today/SundayCard";
 import { NudgeCards } from "@/components/today/NudgeCard";
+import { TestCards } from "@/components/today/TestCards";
 import { TaskRow } from "@/components/today/TaskRow";
 import { Button, Card, EmptyState, ProgressRing } from "@/components/ui";
 import { quoteFor } from "@/data/quotes";
@@ -103,6 +104,7 @@ function TodayPage() {
         </div>
 
         <NudgeCards />
+        <TestCards />
         <SundayCard />
 
         {phase === "D" && (

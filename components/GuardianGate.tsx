@@ -3,7 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { initStore, useReady } from "@/lib/store";
-import { startSync, useLink } from "@/lib/sync";
+import { onSynced, startSync, useLink } from "@/lib/sync";
+import { refreshTests } from "@/lib/testsClient";
 
 /** Only a device linked as Guardian gets past this. Everything it shows is read-only. */
 export function GuardianGate({ children }: { children: React.ReactNode }) {
@@ -19,7 +20,11 @@ export function GuardianGate({ children }: { children: React.ReactNode }) {
     if (ready && link?.role !== "guardian") router.replace("/");
   }, [ready, link?.role, router]);
   useEffect(() => {
-    if (ok) startSync();
+    if (!ok) return;
+    const off = onSynced(() => void refreshTests());
+    startSync();
+    void refreshTests();
+    return () => void off();
   }, [ok]);
 
   return (

@@ -2,6 +2,7 @@
 
 import { Devices } from "@/components/Devices";
 import { NudgeBox } from "@/components/guardian/NudgeBox";
+import { TestsSummary } from "@/components/guardian/TestsSummary";
 import { Glance, HabitsSection, PracticeSection, SubjectsSection, SundaySection } from "@/components/guardian/Sections";
 import { whenReady } from "@/components/ready";
 import { PageTitle } from "@/components/ui";
@@ -27,7 +28,9 @@ function GuardianHome() {
           </div>
           <div className="min-w-0 space-y-3">
             <HabitsSection v={v} />
-            <PracticeSection v={v} />
+            <PracticeSection v={v}>
+              <TestsSummary />
+            </PracticeSection>
             <Devices />
           </div>
         </div>

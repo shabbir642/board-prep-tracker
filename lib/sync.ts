@@ -178,6 +178,13 @@ export async function signOutDevice(): Promise<void> {
 let state: SyncState = { phase: "idle" };
 const stateListeners = new Set<() => void>();
 const pulledListeners = new Set<(tables: Set<Table>) => void>();
+const syncedListeners = new Set<() => void>();
+
+/** Called after every successful sync, for things that ride along with it (such as tests). */
+export function onSynced(fn: () => void): () => void {
+  syncedListeners.add(fn);
+  return () => syncedListeners.delete(fn);
+}
 
 function setState(next: SyncState): void {
   state = next;
@@ -274,6 +281,7 @@ export function syncNow(): Promise<void> {
       const now = Date.now();
       localSet(LAST, now);
       setState({ phase: "idle", lastSyncedAt: now });
+      for (const l of syncedListeners) l();
     } catch (e) {
       const err = e instanceof ApiError ? e : new ApiError(0, "error", "Sync hit a problem.");
       if (err.status === 401) {

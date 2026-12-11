@@ -5,7 +5,8 @@ import { useEffect } from "react";
 import { replan } from "@/lib/actions";
 import { applyTheme, useSettings } from "@/lib/settings";
 import { initStore, useReady } from "@/lib/store";
-import { onPulled, startSync, useLink } from "@/lib/sync";
+import { onPulled, onSynced, startSync, useLink } from "@/lib/sync";
+import { refreshTests } from "@/lib/testsClient";
 import { onDayChange } from "@/lib/useToday";
 
 /** Loads her data, sends a first-time visitor to onboarding, and keeps the plan current. */
@@ -28,7 +29,10 @@ export function Gate({ children }: { children: React.ReactNode }) {
   }, [ready, guardian, s.onboarded, pathname, router]);
 
   useEffect(() => {
-    if (ready) startSync();
+    if (!ready) return;
+    const off = onSynced(() => void refreshTests());
+    startSync();
+    return () => void off();
   }, [ready]);
 
   useEffect(() => {

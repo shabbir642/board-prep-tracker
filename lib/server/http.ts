@@ -1,9 +1,11 @@
 // Shared plumbing for API routes: sessions, same-origin checks and error mapping.
 // Route files stay thin; the rules live in auth.ts, access.ts and sync.ts.
 
+import { connection } from "next/server";
 import { AuthError, SESSION_COOKIE, SESSION_DAYS, deviceFromToken, type Device } from "./auth";
 import type { Role } from "./access";
 import { NotConfigured, getDb, type Db } from "./db";
+import { TestError } from "./tests";
 
 const NO_STORE = { "Cache-Control": "no-store" };
 
@@ -83,14 +85,18 @@ type Handler = (ctx: { req: Request; db: Db }) => Promise<Response>;
 /** Wraps a route: opens the database, checks the origin for writes, and turns known errors into clean responses. */
 export function route(handler: Handler, opts: { write?: boolean } = {}) {
   return async (req: Request): Promise<Response> => {
+    // Every route depends on who is asking, so none of them can be prerendered at build time.
+    await connection();
     try {
       if (opts.write && !sameOrigin(req)) return error(403, "bad_origin", "That request didn't come from this app.");
       const db = await getDb();
       return await handler({ req, db });
     } catch (e) {
-      if (e instanceof HttpError) return error(e.status, e.code, e.message);
+      if (e instanceof HttpError || e instanceof TestError) return error(e.status, e.code, e.message);
       if (e instanceof AuthError) return error(AUTH_STATUS[e.code], e.code, e.message);
       if (e instanceof NotConfigured) return error(503, "not_configured", "The server's database isn't set up yet.");
+      // Next.js signals (such as "this can't be prerendered") travel as errors and must pass through.
+      if (e && typeof e === "object" && "digest" in e && typeof e.digest === "string" && e.digest.startsWith("NEXT_")) throw e;
       console.error("api error", e);
       return error(500, "server_error", "Something went wrong on the server. Your data on this device is safe.");
     }

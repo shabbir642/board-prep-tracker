@@ -15,5 +15,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run lint
       - run: npm test
-      - run: npm run build
+      # Builds the app, then plays the Guardian-test flow in a real browser against a throwaway SQLite file.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e

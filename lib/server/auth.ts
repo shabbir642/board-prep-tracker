@@ -122,18 +122,15 @@ export async function claim(db: Db, input: { setupCode: string; name?: string; l
   if (await isClaimed(db)) throw new AuthError("already_claimed", "This app already has its student. Use a link code from her tablet instead.");
   if (!safeEqual(input.setupCode.trim(), expected)) await fail(db, input.source, now);
   const studentId = randomUUID();
-  // The primary key on a fixed slot makes a second, simultaneous claim fail instead of creating two students.
-  try {
-    await db.batch(
-      [
-        { sql: "INSERT INTO students (id, name, created_at) SELECT ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM students)", args: [studentId, (input.name ?? "").trim().slice(0, 40), now] },
-        { sql: "INSERT INTO counters (student_id, seq) SELECT ?, 0 WHERE EXISTS (SELECT 1 FROM students WHERE id = ?)", args: [studentId, studentId] },
-      ],
-      "write",
-    );
-  } catch {
-    throw new AuthError("already_claimed", "This app already has its student.");
-  }
+  // "Insert only if there is no student yet" in one write transaction: of two simultaneous claims,
+  // exactly one creates the student and the other is told the slot is taken.
+  await db.batch(
+    [
+      { sql: "INSERT INTO students (id, name, created_at) SELECT ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM students)", args: [studentId, (input.name ?? "").trim().slice(0, 40), now] },
+      { sql: "INSERT INTO counters (student_id, seq) SELECT ?, 0 WHERE EXISTS (SELECT 1 FROM students WHERE id = ?)", args: [studentId, studentId] },
+    ],
+    "write",
+  );
   const made = (await db.execute({ sql: "SELECT 1 FROM students WHERE id = ?", args: [studentId] })).rows.length > 0;
   if (!made) throw new AuthError("already_claimed", "This app already has its student.");
   return addDevice(db, studentId, "student", input.label ?? "", now);

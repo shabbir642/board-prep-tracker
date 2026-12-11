@@ -32,6 +32,7 @@ at a hosted database.
 | `npm run dev:local` | Development server with a local SQLite database, no setup |
 | `npm run dev` | Development server using `.env.local` |
 | `npm test` | Unit tests (Vitest) |
+| `npm run test:e2e` | Builds the app and plays the whole test flow in a real browser with two devices (Playwright). First time: `npx playwright install chromium` |
 | `npm run build` | Production build |
 | `npm run lint` | ESLint |
 
@@ -74,7 +75,21 @@ goes through one module, `lib/server/access.ts`:
 - Reflections: sent to the Guardian only if she ticks "share".
 - Nudges: the Guardian writes; she can only mark one seen or accepted.
 
-`tests/access.test.ts` proves each rule against a real SQLite database.
+`tests/access.test.ts` and `tests/testsAccess.test.ts` prove each rule against a real SQLite database.
+
+### Tests set by the Guardian
+
+- He writes a test (multiple choice, short, long or source-based questions) from **Guardian → Tests**.
+  Questions can be typed, picked from the past-paper bank (★ repeated ones first), copied from an
+  earlier test or a template. Nothing is generated.
+- Model answers, marking points and the correct options are stored apart from the questions and are
+  **never sent to her tablet** until he returns the checked test.
+- She gets a card on Today, attempts it against a timer, and can type or photograph each answer.
+  Photos are shrunk on the tablet (about 500 KB at most). Answers save as she goes and survive a
+  reload or a dropped connection; when time runs out the test hands itself in.
+- Multiple-choice questions are marked on the server at hand-in. He marks the rest, adds comments
+  and "one thing to improve", and returns it. A score under 50% gives the test's chapters an extra
+  revision slot in her plan.
 
 ## Project layout
 

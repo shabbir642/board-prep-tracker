@@ -63,4 +63,45 @@ export const MIGRATIONS: Migration[] = [
       )`,
     ],
   },
+  {
+    id: "002_tests",
+    sql: [
+      // One row per test. "key" (correct options and model answers) is only ever sent to the
+      // student once status is 'returned'; lib/server/tests.ts is the only code that reads it.
+      `CREATE TABLE tests (
+        id TEXT PRIMARY KEY,
+        student_id TEXT NOT NULL REFERENCES students(id),
+        status TEXT NOT NULL CHECK (status IN ('draft', 'assigned', 'in_progress', 'submitted', 'returned')),
+        is_template INTEGER NOT NULL DEFAULT 0,
+        spec TEXT NOT NULL,
+        key TEXT NOT NULL DEFAULT '{}',
+        answers TEXT NOT NULL DEFAULT '{}',
+        marking TEXT,
+        mcq TEXT,
+        created_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL,
+        assigned_at INTEGER,
+        started_at INTEGER,
+        submitted_at INTEGER,
+        returned_at INTEGER,
+        time_used_sec INTEGER,
+        auto_submitted INTEGER NOT NULL DEFAULT 0,
+        late INTEGER NOT NULL DEFAULT 0
+      )`,
+      `CREATE INDEX tests_by_student ON tests (student_id, updated_at)`,
+      // Photos of handwritten answers, compressed on the tablet. Served only through an
+      // authorised route to devices linked to the same student.
+      `CREATE TABLE answer_photos (
+        id TEXT PRIMARY KEY,
+        student_id TEXT NOT NULL REFERENCES students(id),
+        test_id TEXT NOT NULL REFERENCES tests(id),
+        slot_id TEXT NOT NULL,
+        mime TEXT NOT NULL,
+        data BLOB NOT NULL,
+        size INTEGER NOT NULL,
+        created_at INTEGER NOT NULL
+      )`,
+      `CREATE INDEX answer_photos_by_test ON answer_photos (test_id)`,
+    ],
+  },
 ];
