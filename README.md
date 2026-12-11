@@ -15,17 +15,22 @@ entries.
 
 ```bash
 npm install
-cp .env.example .env.local   # the defaults use a local SQLite file
-npm run dev
+npm run dev:local
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. `dev:local` uses a SQLite file in `.data/` and the throwaway setup code
+`local-setup-code`, so nothing needs configuring. To try a second device (for example the Guardian),
+open http://127.0.0.1:3000 in the same browser: it has its own cookies and storage.
+
+`npm run dev` instead reads `.env.local` (copy `.env.example`), which is how you point a local run
+at a hosted database.
 
 ## Scripts
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Development server |
+| `npm run dev:local` | Development server with a local SQLite database, no setup |
+| `npm run dev` | Development server using `.env.local` |
 | `npm test` | Unit tests (Vitest) |
 | `npm run build` | Production build |
 | `npm run lint` | ESLint |
@@ -36,10 +41,40 @@ Open http://localhost:3000.
 |---|---|---|
 | `TURSO_DATABASE_URL` | server | Turso (libSQL) database URL. `file:./.data/local.db` for local work. |
 | `TURSO_AUTH_TOKEN` | server | Auth token for the hosted database. Empty for a local file. |
-| `SETUP_CODE` | server | Code needed to claim the Student role on first run. |
+| `SETUP_CODE` | server | Required, at least 8 characters. Needed to claim the Student role on first run, and the way back in if every linked device is lost. Pick something long and keep it private. |
 | `CRON_SECRET` | server | Secret Vercel Cron sends when it calls the report and alert routes. |
 
 Never commit real values. `.env*` files are git-ignored except `.env.example`.
+
+Without `TURSO_DATABASE_URL` and `SETUP_CODE` the app still works, on one device only: nothing
+leaves the tablet and the Guardian side stays off.
+
+## Sign-in: devices, not accounts
+
+There is no email or password. A browser is linked to a role and keeps a session cookie.
+
+1. **Student, first time.** She opens the app and enters her name and the `SETUP_CODE`. That device
+   becomes the Student. This can happen once.
+2. **Guardian.** On her tablet: Settings → Devices and sharing → Invite. That shows a code (works
+   once, for 7 days). The Guardian opens the same URL on his phone and enters it.
+3. **Another device, or a cleared browser.** Either side makes a "link code" (works once, for 15
+   minutes) and it is entered on the new device.
+4. **Everything lost.** On the code screen choose "Use the setup code".
+
+Sessions are random tokens stored hashed, in an httpOnly cookie. Codes are stored hashed, expire,
+work once and are rate-limited. Any device can be unlinked from Settings.
+
+## Who can see and change what
+
+The browser never talks to the database. Every request goes through an API route, and every route
+goes through one module, `lib/server/access.ts`:
+
+- Her plan, chapter progress, logs, scores and settings: she writes, the Guardian only reads.
+- Day-by-day mood and sleep: never sent to a Guardian device. He gets weekly averages only.
+- Reflections: sent to the Guardian only if she ticks "share".
+- Nudges: the Guardian writes; she can only mark one seen or accepted.
+
+`tests/access.test.ts` proves each rule against a real SQLite database.
 
 ## Project layout
 
@@ -47,8 +82,8 @@ Never commit real values. `.env*` files are git-ignored except `.env.example`.
 app/         routes: student app under (student)/, Guardian under guardian/, API under api/
 components/  UI pieces
 data/        static seed data: subjects, chapters, papers, drill questions, quotes, CLAT links
-lib/         pure logic: planner, priority, timers, dates, reports, alerts, sync
-db/          SQL migrations
+lib/         pure logic: planner, priority, timers, dates, reports, alerts, client sync
+lib/server/  everything that runs on the server: migrations, sign-in, access rules, sync
 tests/       Vitest unit tests
 public/      icons and web app manifest
 ```

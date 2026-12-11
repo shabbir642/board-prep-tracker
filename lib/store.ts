@@ -173,6 +173,11 @@ export function get<T extends Table>(table: T, id: string): TableTypes[T] | unde
   return r && !r.deleted ? (r as unknown as TableTypes[T]) : undefined;
 }
 
+/** One record as stored, tombstone or not: used by sync to compare stamps. */
+export function peek<T extends Table>(table: T, id: string): TableTypes[T] | undefined {
+  return mem.get(table)!.get(id) as unknown as TableTypes[T] | undefined;
+}
+
 export interface WriteOpts {
   /** Queue for sync (default true). The planner's own bookkeeping writes pass false. */
   sync?: boolean;

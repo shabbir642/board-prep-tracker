@@ -9,6 +9,8 @@ import { finishOnboarding } from "@/lib/actions";
 import { formatDay, isValidDay } from "@/lib/dates";
 import { DEFAULT_SETTINGS, setSettings, useSettings } from "@/lib/settings";
 import { initStore, useReady } from "@/lib/store";
+import { ApiError, claimStudent, fetchStatus, joinWithCode, recoverWithSetupCode, syncNow, useLink, type Role } from "@/lib/sync";
+import { CodeForm } from "@/components/Devices";
 
 const STEPS = ["Name", "Exam dates", "Hours", "How prepared", "Focus"] as const;
 const FEEL = ["Not at all", "A little", "Halfway", "Mostly", "Very"];
@@ -23,15 +25,42 @@ export default function OnboardingPage() {
   const [hours, setHours] = useState(5);
   const [felt, setFelt] = useState<Record<SubjectId, number>>(DEFAULT_SETTINGS.feltPrepared);
   const [building, setBuilding] = useState(false);
+  const link = useLink();
+  // "join": the app already has its student, so a new device needs a code.
+  const [entry, setEntry] = useState<"checking" | "student" | "join">("checking");
+  const [needCode, setNeedCode] = useState(false);
+  const [setupCode, setSetupCode] = useState("");
+  const [claiming, setClaiming] = useState(false);
+  const [claimError, setClaimError] = useState("");
 
   useEffect(() => {
     void initStore();
   }, []);
   useEffect(() => {
-    if (ready && saved.onboarded && !building) router.replace("/");
-  }, [ready, saved.onboarded, building, router]);
+    if (!ready || building) return;
+    if (link?.role === "guardian") router.replace("/guardian");
+    else if (saved.onboarded) router.replace("/");
+  }, [ready, saved.onboarded, link?.role, building, router]);
 
-  if (!ready) {
+  useEffect(() => {
+    if (!ready) return;
+    let live = true;
+    void (async () => {
+      const s = await fetchStatus();
+      if (s?.me) await syncNow(); // this browser is already linked: bring the data back
+      if (!live) return;
+      if (s && s.configured && s.claimed && !s.me) setEntry("join");
+      else {
+        setNeedCode(!!s && s.configured && !s.claimed);
+        setEntry("student");
+      }
+    })();
+    return () => {
+      live = false;
+    };
+  }, [ready]);
+
+  if (!ready || entry === "checking") {
     return (
       <div className="grid min-h-dvh place-items-center text-sm font-bold text-ink-soft" role="status">
         Getting things ready…
@@ -39,8 +68,28 @@ export default function OnboardingPage() {
     );
   }
 
+  if (entry === "join") return <JoinScreen onStudentWithoutData={() => setEntry("student")} />;
+
   const datesOk = SUBJECTS.every((s) => isValidDay(dates[s.id]));
-  const canNext = step === 0 ? name.trim().length > 0 : step === 1 ? datesOk : true;
+  const mustClaim = needCode && !link;
+  const canNext = step === 0 ? name.trim().length > 0 && (!mustClaim || setupCode.trim().length > 0) && !claiming : step === 1 ? datesOk : true;
+
+  const next = async () => {
+    if (step === 0 && mustClaim) {
+      setClaiming(true);
+      setClaimError("");
+      try {
+        await claimStudent(setupCode, name.trim());
+      } catch (e) {
+        setClaimError(e instanceof ApiError ? e.message : "Something went wrong. Please try again.");
+        if (e instanceof ApiError && e.code === "already_claimed") setEntry("join");
+        return;
+      } finally {
+        setClaiming(false);
+      }
+    }
+    setStep(step + 1);
+  };
 
   const finish = () => {
     setBuilding(true);
@@ -85,11 +134,51 @@ export default function OnboardingPage() {
               autoFocus
               maxLength={40}
               onKeyDown={(e) => {
-                if (e.key === "Enter" && name.trim()) setStep(1);
+                if (e.key === "Enter" && canNext) void next();
               }}
             />
             <span className="mt-2 block text-sm text-ink-soft">Just for greetings. This takes about a minute in all.</span>
           </label>
+        )}
+        {step === 0 && mustClaim && (
+          <div className="mt-5">
+            <label className="block">
+              <span className="mb-2 block text-lg font-bold">Setup code</span>
+              <input
+                className={inputClass}
+                value={setupCode}
+                onChange={(e) => setSetupCode(e.target.value)}
+                placeholder="From your brother"
+                autoComplete="off"
+                autoCapitalize="off"
+                autoCorrect="off"
+                spellCheck={false}
+                maxLength={100}
+                aria-invalid={!!claimError}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && canNext) void next();
+                }}
+              />
+            </label>
+            {claimError ? (
+              <p className="mt-2 text-sm font-bold text-warn" role="alert">
+                {claimError}
+              </p>
+            ) : (
+              <p className="mt-2 text-sm text-ink-soft">This makes the app yours, so nobody else can use this link to pretend to be you.</p>
+            )}
+            <button
+              type="button"
+              className="mt-1 min-h-11 text-sm font-bold text-primary underline disabled:opacity-50"
+              disabled={!name.trim()}
+              onClick={() => {
+                setNeedCode(false);
+                setStep(1);
+              }}
+            >
+              Don&apos;t have it? Skip for now and add it later in Settings
+            </button>
+          </div>
         )}
 
         {step === 1 && (
@@ -192,8 +281,8 @@ export default function OnboardingPage() {
           Back
         </Button>
         {step < STEPS.length - 1 ? (
-          <Button size="lg" onClick={() => setStep(step + 1)} disabled={!canNext}>
-            Next
+          <Button size="lg" onClick={() => void next()} disabled={!canNext}>
+            {claiming ? "Checking…" : "Next"}
           </Button>
         ) : (
           <Button size="lg" onClick={finish} disabled={building}>
@@ -204,6 +293,67 @@ export default function OnboardingPage() {
       {step === 1 && datesOk && (
         <p className="mt-2 text-center text-xs text-ink-soft">First paper: {formatDay(Object.values(dates).sort()[0], true)}</p>
       )}
+    </main>
+  );
+}
+
+/** Shown on a new device once the app already has its student: only a code gets you in. */
+function JoinScreen({ onStudentWithoutData }: { onStudentWithoutData: () => void }) {
+  const router = useRouter();
+  const [recovering, setRecovering] = useState(false);
+  const [role, setRole] = useState<Role>("guardian");
+  const done = (r: Role) => {
+    if (r === "guardian") router.replace("/guardian");
+    else onStudentWithoutData(); // if her data came down, the page moves on to Today by itself
+  };
+  return (
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-4 py-6">
+      <p className="text-sm font-bold text-primary">Board Prep</p>
+      <h1 className="mb-3 text-2xl font-extrabold">Enter your code</h1>
+      <Card>
+        {recovering ? (
+          <>
+            <fieldset className="mb-3">
+              <legend className="mb-1 text-sm font-bold">Who is this device for?</legend>
+              <div className="grid grid-cols-2 gap-2">
+                {(["guardian", "student"] as const).map((r) => (
+                  <button
+                    key={r}
+                    type="button"
+                    aria-pressed={role === r}
+                    onClick={() => setRole(r)}
+                    className={`min-h-12 rounded-xl border text-sm font-bold ${role === r ? "border-transparent bg-primary text-primary-ink" : "border-line bg-surface"}`}
+                  >
+                    {r === "guardian" ? "Guardian" : "Student"}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+            <CodeForm
+              secret
+              label="Setup code"
+              button="Link"
+              hint="The code chosen when the app was first set up."
+              onSubmit={async (code) => {
+                done((await recoverWithSetupCode(code, role)).role);
+              }}
+            />
+          </>
+        ) : (
+          <CodeForm
+            label="Invite or link code"
+            button="Continue"
+            placeholder="ABCD-EFGH"
+            hint="This app is private. The student can make an invite code in Settings, under Devices and sharing."
+            onSubmit={async (code) => {
+              done((await joinWithCode(code)).role);
+            }}
+          />
+        )}
+        <button type="button" className="mt-2 min-h-11 text-sm font-bold text-primary underline" onClick={() => setRecovering(!recovering)}>
+          {recovering ? "Use an invite or link code instead" : "No code? Use the setup code"}
+        </button>
+      </Card>
     </main>
   );
 }

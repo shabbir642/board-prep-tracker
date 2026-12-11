@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:local": "TURSO_DATABASE_URL=file:./.data/local.db SETUP_CODE=local-setup-code CRON_SECRET=local-cron-secret next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

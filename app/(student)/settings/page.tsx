@@ -11,6 +11,7 @@ import { applyTheme, setSetting, setSettings, useSettings } from "@/lib/settings
 import { exportBackup, importBackup } from "@/lib/store";
 import type { Settings } from "@/lib/types";
 import { whenReady } from "@/components/ready";
+import { Devices } from "@/components/Devices";
 
 function Toggle({ label, hint, checked, onChange }: { label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
@@ -268,6 +269,7 @@ function SettingsPage() {
         <div className="min-w-0 space-y-3">
           <ExamDates />
           <PlanSettings />
+          <Devices brotherName={s.brotherName} />
           <Backup />
         </div>
 
