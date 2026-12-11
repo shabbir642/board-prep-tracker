@@ -178,10 +178,10 @@ export function PracticeSection({ v, children }: { v: GuardianView; children?: R
 }
 
 function habitLine(w: HabitWeek | undefined, what: "mood" | "sleep"): string {
-  if (!w) return "No check-ins yet.";
+  if (!w) return "No check-ins.";
   const n = what === "mood" ? w.moodDays : w.sleepDays;
   const avg = what === "mood" ? w.moodAvg : w.sleepAvg;
-  if (avg === undefined) return n ? `Only ${n} ${n === 1 ? "check-in" : "check-ins"} so far (an average needs ${MIN_DAYS_FOR_AVERAGE}).` : "No check-ins this week.";
+  if (avg === undefined) return n ? `Only ${n} ${n === 1 ? "check-in" : "check-ins"} so far (an average needs ${MIN_DAYS_FOR_AVERAGE}).` : "No check-ins.";
   return what === "mood" ? `${MOOD_WORD[Math.round(avg)] ?? ""} (${avg} of 5), from ${n} check-ins` : `${avg} h a night, from ${n} nights`;
 }
 
