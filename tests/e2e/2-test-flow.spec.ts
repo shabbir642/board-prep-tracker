@@ -122,6 +122,9 @@ test("Guardian sets a test, she attempts it, he checks it, she sees the result",
   await expect(her.getByRole("radio", { name: /1952/ })).toHaveAttribute("aria-checked", "true");
 
   // ---- time runs out: it hands itself in ----
+  // Let the reload's background requests finish first: the test clock is about to jump, and a
+  // request caught mid-flight would measure the server's clock against two different times.
+  await her.waitForLoadState("networkidle");
   await her.clock.fastForward("06:00");
   await expect(her.getByText(/Handed in when time ran out/)).toBeVisible();
   await expect(her.getByText("Multiple choice: 1 of 1.")).toBeVisible();

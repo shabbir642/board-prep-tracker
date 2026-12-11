@@ -43,7 +43,10 @@ export function refreshTests(): Promise<void> {
     try {
       const sent = Date.now();
       const r = await api<{ tests: TestView[]; now: number }>("/api/tests");
-      localSet(OFFSET, Math.round(r.now - (sent + Date.now()) / 2));
+      // A slow round trip (or a device clock that jumped meanwhile) says nothing reliable about the
+      // difference between the two clocks, so the last good reading is kept.
+      const took = Date.now() - sent;
+      if (took >= 0 && took < 10_000) localSet(OFFSET, Math.round(r.now - (sent + took / 2)));
       localSet(CACHE, r.tests);
       afterChange();
       if (getLink()?.role === "student") await flushAll();
