@@ -176,7 +176,7 @@ production build and the Playwright flows on every push.
 2. Each day open **Today**: do a task, then tap **Done**, **Partly** or **Skip**. Missed work moves forward by itself.
 3. Use **Focus timer** for study blocks and **Papers** for timed 3-hour papers; log the score and the chapters that cost marks.
 4. A **Test from Bhai** card means he has set a test: start it when you have the time free, type or photograph your answers, and hand it in.
-5. In the evening do the 20-second check-in. **Settings → What Bhai sees** shows exactly what he can see; your daily mood, sleep and notes stay yours.
+5. In the evening do the short check-in on Today. **Settings → What Bhai sees** shows exactly what he can see; your daily mood, sleep and notes stay yours.
 
 **For the Guardian (phone or laptop)**
 
