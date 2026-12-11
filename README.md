@@ -111,7 +111,8 @@ On Vercel's Hobby plan a job runs once a day, at some point within its hour.
   switched off on the Reports page. The same thing is not repeated for four days.
 - **No email is sent in this version.** `lib/report.ts` already renders the report as HTML, so a
   mailer can be added later without changing the rules.
-- To run a job by hand: `curl -H "Authorization: Bearer $CRON_SECRET" https://<your-app>/api/cron/weekly-report`
+- To run a job by hand: in Vercel, open the project's Settings → Cron Jobs and press **Run** beside
+  the job. From a terminal: `curl -H "Authorization: Bearer $CRON_SECRET" https://<your-app>/api/cron/weekly-report`
 
 ## Project layout
 
