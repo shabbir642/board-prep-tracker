@@ -21,6 +21,7 @@ const paths: Record<string, string> = {
   plus: "M12 5v14M5 12h14",
   moon: "M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z",
   more: "M5 12h.01M12 12h.01M19 12h.01",
+  sidebar: "M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 5v14",
 };
 
 export type IconName = keyof typeof paths;
