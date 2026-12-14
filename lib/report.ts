@@ -150,7 +150,7 @@ export function buildReport(d: GuardianData, tests: ReportTest[], weekStart: Day
 
   const slipped: string[] = [];
   const left = planned - w.done - w.partial;
-  if (planned > 0 && fraction < 0.7 && left > 0) slipped.push(`${left} planned ${left === 1 ? "task was" : "tasks were"} left. The plan has moved them forward.`);
+  if (planned > 0 && fraction < 0.7 && left > 0) slipped.push(left === 1 ? "1 planned task was left. The plan has moved it forward." : `${left} planned tasks were left. The plan has moved them forward.`);
   if (w.quietSubjects.length) slipped.push(`No time on ${w.quietSubjects.map((id) => subjectById(id).name).join(", ")}.`);
   if (w.behind.length) slipped.push(`Behind the plan: ${w.behind.slice(0, 5).map(chapterName).join(", ")}${w.behind.length > 5 ? ` and ${w.behind.length - 5} more` : ""}.`);
   if (w.topSkipReason && w.skipped >= 3) slipped.push(`Most skips were down to ${SKIP_WORDS[w.topSkipReason]}.`);

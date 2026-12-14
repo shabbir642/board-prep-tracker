@@ -165,7 +165,7 @@ test("Guardian sets a test, she attempts it, he checks it, she sees the result",
   await him.getByLabel("One thing to improve").fill("Give one example for each point.");
   await him.getByRole("button", { name: "Return to her" }).click();
   await him.getByRole("button", { name: "Yes, return it" }).click();
-  await expect(him.getByRole("heading", { name: "History" })).toBeVisible();
+  await expect(him.getByRole("heading", { name: "Scores so far" })).toBeVisible();
   await expect(him.getByText("3/4 (75%)").filter({ visible: true })).toBeVisible();
 
   // ---- she sees marks, comments and the model answer ----

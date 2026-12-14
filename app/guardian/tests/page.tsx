@@ -208,7 +208,7 @@ function GuardianTests() {
         )}
 
         <Card>
-          <h2 className="font-extrabold">History</h2>
+          <h2 className="font-extrabold">Scores so far</h2>
           {returned.length ? (
             <>
               {SUBJECTS.filter((s) => returned.some((t) => t.spec.subject === s.id)).map((s) => {
