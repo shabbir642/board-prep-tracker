@@ -284,9 +284,23 @@ export function chaptersOf(subject: SubjectId): ChapterSeed[] {
   return CHAPTERS.filter((c) => c.subject === subject);
 }
 
-/** Short display title: drops the "Flamingo:" / "Poem:" prefix and bracketed asides. */
+const withoutPrefix = (c: ChapterSeed) => c.title.replace(/^(Flamingo|Vistas|Poem):\s*/, "");
+const withoutAside = (c: ChapterSeed) => c.short ?? withoutPrefix(c).replace(/\s*\(.*\)$/, "");
+
+/** Short names that two chapters of one subject would share, e.g. "International Trade" (World and India). */
+const SHARED_SHORT = (() => {
+  const seen = new Map<string, number>();
+  for (const c of CHAPTERS) seen.set(`${c.subject}:${withoutAside(c)}`, (seen.get(`${c.subject}:${withoutAside(c)}`) ?? 0) + 1);
+  return new Set([...seen].filter(([, n]) => n > 1).map(([k]) => k));
+})();
+
+/**
+ * Short display title: drops the "Flamingo:" / "Poem:" prefix and bracketed asides, except where
+ * the aside is the only thing telling two chapters apart.
+ */
 export function shortTitle(c: ChapterSeed): string {
-  return c.short ?? c.title.replace(/^(Flamingo|Vistas|Poem):\s*/, "").replace(/\s*\(.*\)$/, "");
+  const short = withoutAside(c);
+  return SHARED_SHORT.has(`${c.subject}:${short}`) ? withoutPrefix(c) : short;
 }
 
 /** Where "Open NCERT chapter" goes: the confirmed chapter PDF, else the book's official page. */

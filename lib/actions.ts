@@ -275,7 +275,9 @@ export function completeTask(id: string, minutesSpent?: number): void {
   const t = get("tasks", id);
   if (!t) return;
   const timed = focusMinutesFor(id);
-  put("tasks", { ...t, status: "done", doneAt: Date.now(), minutesSpent: minutesSpent ?? t.minutesSpent ?? (timed || undefined), skipReason: undefined });
+  // Work done ahead of its planned day (a test attempted early) belongs to the day she did it.
+  const date = t.date > today() ? today() : t.date;
+  put("tasks", { ...t, date, status: "done", doneAt: Date.now(), minutesSpent: minutesSpent ?? t.minutesSpent ?? (timed || undefined), skipReason: undefined });
   applyCompletion(t);
   replan();
 }
@@ -300,8 +302,20 @@ export function undoTask(id: string): void {
   if (t.status === "done" && t.kind === "first_read" && t.chapterId && progressOf(t.chapterId).status === "read") {
     saveProgress(t.chapterId, { status: "not_started" }, { replan: false });
   }
+  if (t.status === "done") undoCompletion(t);
   put("tasks", { ...t, status: "todo", doneAt: undefined, minutesSpent: undefined, skipReason: undefined });
   replan();
+}
+
+/** Takes back what applyCompletion did, so an undone task is really back on her list. */
+function undoCompletion(t: PlanTask): void {
+  if (t.kind === "weak_fix") {
+    const w = get("weakFixes", baseId(t.id).replace(/^fix:/, ""));
+    if (w?.done) put("weakFixes", { ...w, done: false });
+  }
+  if (t.kind === "writing" && t.label && t.id.startsWith("write:")) bumpChecklist("writing", t.label, "english", t.label, -1);
+  if (t.kind === "reading" && t.id.startsWith("readp:")) bumpChecklist("reading", weekStart(t.doneAt ? istDay(t.doneAt) : today()), "english", "Unseen passages", -1);
+  if (t.kind === "numericals" && t.label && t.id.startsWith("num:")) bumpChecklist("numericals", t.label, "economics", t.label, -1);
 }
 
 // ---------- check-in ----------

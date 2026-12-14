@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CHAPTERS } from "@/data/chapters";
+import { CHAPTERS, chaptersOf, shortTitle } from "@/data/chapters";
 import { buildGuardianView, statusOf, type GuardianData } from "@/lib/guardianView";
 import { MIN_DAYS_FOR_AVERAGE, weeklyHabits } from "@/lib/habits";
 import { FOCUS_BOOST, generatePlan } from "@/lib/planner";
@@ -179,5 +179,22 @@ describe("a focus chapter she accepted", () => {
     const firstDay = focused.tasks.filter((t) => t.kind === "first_read" && t.date === "2026-12-11").map((t) => t.chapterId);
     expect(firstDay).toContain(late.chapterId);
     expect(FOCUS_BOOST).toBeGreaterThan(100);
+  });
+});
+
+describe("things found while using the live app", () => {
+  it("shows same-day drills in the order she did them, so the latest is the latest", () => {
+    const drill = (id: string, score: number, updatedAt: number) => ({ id, updatedAt, questionId: id, subject: "history" as const, date: TODAY, marks: 3, secondsTaken: 60, rubric: { keyPoints: 2, withinLimit: true, structure: true, terms: true, checkedScheme: false }, score });
+    // Stored newest first, as the browser's store can return them.
+    const v = buildGuardianView(data({ drills: [drill("b", 80, 2000), drill("a", 33, 1000)] }));
+    expect(v.subjects.find((x) => x.id === "history")!.drills.map((d) => d.score)).toEqual([33, 80]);
+  });
+
+  it("never gives two chapters of one subject the same short name", () => {
+    for (const subject of ["history", "geography", "polsci", "english", "economics"] as const) {
+      const names = chaptersOf(subject).map(shortTitle);
+      expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
+    }
+    expect(chaptersOf("geography").map(shortTitle)).toContain("International Trade (India)");
   });
 });

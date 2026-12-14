@@ -169,7 +169,7 @@ export function weekSummary(i: WeekInput): WeekSummary {
   if (!wentWell.length) wentWell.push("A quiet week. That happens. One small task tomorrow restarts things.");
 
   const slipped: string[] = [];
-  if (planned > 0 && completion < 0.7 && planned - done - partial > 0) slipped.push(`${planned - done - partial} planned tasks were left. They have been moved forward, not lost.`);
+  if (planned > 0 && completion < 0.7 && planned - done - partial > 0) slipped.push(planned - done - partial === 1 ? "1 planned task was left. It has been moved forward, not lost." : `${planned - done - partial} planned tasks were left. They have been moved forward, not lost.`);
   if (quietSubjects.length) slipped.push(`No time on ${list(quietSubjects.map(i.subjectName))} this week.`);
   if (behind.length) slipped.push(`Behind the plan: ${behind.slice(0, 4).map(i.chapterName).join(", ")}${behind.length > 4 ? ` and ${behind.length - 4} more` : ""}.`);
   for (const p of papers) if (p.belowTarget) slipped.push(`${i.subjectName(p.subject)} paper came in at ${p.percent}%, well under your ${i.targets[p.subject]}% target. The weak chapters are in your plan.`);

@@ -87,6 +87,9 @@ const chapterName = (id: string) => {
 };
 
 /** Days with any real study on them. */
+/** By day, and within a day in the order she did them, so "latest" really is the latest. */
+const oldestFirst = (a: { date: Day; updatedAt: number }, b: { date: Day; updatedAt: number }) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.updatedAt - b.updatedAt);
+
 export function studiedDays(d: Pick<GuardianData, "dayLogs" | "focus" | "drills">): Set<Day> {
   const out = new Set<Day>();
   for (const l of live(d.dayLogs)) if (l.done + l.partial > 0 || (l.hoursReported ?? 0) > 0) out.add(l.date);
@@ -174,12 +177,12 @@ export function buildGuardianView(d: GuardianData): GuardianView {
     chapters: activeChapters(CHAPTERS, progress, sub.id).map((c) => ({ id: c.id, title: nameOf(c), status: progress(c.id).status, confidence: progress(c.id).confidence })),
     papers: papers
       .filter((p) => p.subject === sub.id && p.marks !== undefined && p.maxMarks > 0)
-      .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))
+      .sort(oldestFirst)
       .map((p) => ({ date: p.date, percent: Math.round((p.marks! / p.maxMarks) * 100), label: paperById(p.paperId)?.label ?? p.paperId })),
     target: s.targets[sub.id],
     drills: drills
       .filter((x) => x.subject === sub.id)
-      .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))
+      .sort(oldestFirst)
       .map((x) => ({ date: x.date, score: x.score })),
   }));
 
