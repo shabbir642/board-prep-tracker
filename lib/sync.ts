@@ -84,7 +84,13 @@ function setLink(link: Link | null): void {
 }
 
 function lostLink(): void {
-  if (!getLink()) return;
+  const was = getLink();
+  if (!was) return;
+  if (was.role === "guardian") {
+    // His copy of her data goes with the link.
+    void wipeLocal().then(() => localSet(UNLINKED, true));
+    return;
+  }
   localSet(LINK, undefined);
   localSet(UNLINKED, true);
 }
@@ -139,6 +145,15 @@ async function adopt(me: Link): Promise<void> {
   localSet(CURSOR, 0);
   setLink(me);
   await syncNow();
+}
+
+/**
+ * Erases this device's data and, when the server is in use, everything on the server too
+ * (that part needs the setup code). The next device to set up becomes the Student again.
+ */
+export async function startOver(setupCode: string | null): Promise<void> {
+  if (setupCode !== null) await api("/api/auth/start-over", { setupCode });
+  await wipeLocal();
 }
 
 export function makeCode(kind: "guardian_invite" | "student_device"): Promise<{ code: string; expiresAt: number }> {

@@ -150,6 +150,23 @@ export async function recover(db: Db, input: { setupCode: string; role: Role; la
 }
 
 /** Makes a link code. The Student can invite a Guardian; either side can make a "link this device" code for her. */
+/** Every table that holds her data or a link, children before parents. */
+const EVERYTHING = ["answer_photos", "tests", "alerts", "reports", "guardian_prefs", "records", "counters", "codes", "attempts", "devices", "students"];
+
+/**
+ * Erases everything and unlinks every device, so the next device with the setup code becomes the
+ * Student again. Used between a trial run and the real first use. Needs the setup code itself.
+ */
+export async function startOver(db: Db, input: { setupCode: string; source: string }, now = Date.now()): Promise<void> {
+  const expected = secret();
+  await checkLimit(db, input.source, now);
+  if (!safeEqual(input.setupCode.trim(), expected)) await fail(db, input.source, now);
+  await db.batch(
+    EVERYTHING.map((t) => `DELETE FROM ${t}`),
+    "write",
+  );
+}
+
 export async function createCode(db: Db, by: Device, kind: CodeKind, now = Date.now()): Promise<{ code: string; expiresAt: number }> {
   if (kind === "guardian_invite" && by.role !== "student") throw new AuthError("forbidden", "Only the student's device can invite a guardian.");
   const code = newCode();

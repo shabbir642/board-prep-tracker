@@ -342,6 +342,9 @@ export function declineLighterDay(): void {
 // ---------- onboarding and settings ----------
 
 export function finishOnboarding(): void {
+  // Her plan starts the day she sets up. Days before it must never count as missed days, in her
+  // streak or in what the Guardian is told.
+  if (today() > getSettings().planStart) setSetting("planStart", today());
   setSetting("onboarded", true);
   // Settings writes are synchronous in memory, so the plan can be built straight away.
   replan("rebaseline");

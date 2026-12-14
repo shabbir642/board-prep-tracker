@@ -65,6 +65,17 @@ There is no email or password. A browser is linked to a role and keeps a session
 Sessions are random tokens stored hashed, in an httpOnly cookie. Codes are stored hashed, expire,
 work once and are rate-limited. Any device can be unlinked from Settings.
 
+### Starting over
+
+`/start-over` erases everything on the server (plan, progress, scores, check-ins, tests, answer
+photos, reports) and unlinks every device, so the next device to enter the setup code becomes the
+Student again. It asks for the setup code and cannot be undone. Use it to clear a trial run before
+her real first use. The page is not linked from anywhere in the app.
+
+The device you run it on is wiped too. A Guardian device clears its own copy the next time it is
+opened. Any other browser that was used as the Student still holds its saved copy: open
+`/start-over` there as well.
+
 ## Who can see and change what
 
 The browser never talks to the database. Every request goes through an API route, and every route
