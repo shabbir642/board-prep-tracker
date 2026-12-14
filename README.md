@@ -44,6 +44,7 @@ at a hosted database.
 | `TURSO_AUTH_TOKEN` | server | Auth token for the hosted database. Empty for a local file. |
 | `SETUP_CODE` | server | Required, at least 8 characters. Needed to claim the Student role on first run, and the way back in if every linked device is lost. Pick something long and keep it private. |
 | `CRON_SECRET` | server | At least 16 characters. Vercel Cron sends it as `Authorization: Bearer …` when it calls the report and alert routes; without it those routes refuse everyone. |
+| `NEXT_PUBLIC_GUARDIAN_INVITE` | build | Optional. Set to `1` to show the "Invite" button in Settings. Off by default. |
 
 Never commit real values. `.env*` files are git-ignored except `.env.example`.
 
@@ -56,7 +57,8 @@ There is no email or password. A browser is linked to a role and keeps a session
 
 1. **Student, first time.** She opens the app and enters her name and the `SETUP_CODE`. That device
    becomes the Student. This can happen once.
-2. **Guardian.** On her tablet: Settings → Devices and sharing → Invite. That shows a code (works
+2. **Guardian (switched off).** Inviting a Guardian is hidden unless the app is built with
+   `NEXT_PUBLIC_GUARDIAN_INVITE=1`. With it on: on her tablet, Settings → Devices and sharing → Invite. That shows a code (works
    once, for 7 days). The Guardian opens the same URL on his phone and enters it.
 3. **Another device, or a cleared browser.** Either side makes a "link code" (works once, for 15
    minutes) and it is entered on the new device.

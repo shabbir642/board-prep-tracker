@@ -7,6 +7,7 @@ import { Button, Card, inputClass } from "@/components/ui";
 import { PLACEHOLDER_EXAM_DATE, SUBJECTS, type SubjectId } from "@/data/subjects";
 import { finishOnboarding } from "@/lib/actions";
 import { formatDay, isValidDay } from "@/lib/dates";
+import { GUARDIAN_INVITE } from "@/lib/features";
 import { DEFAULT_SETTINGS, setSettings, useSettings } from "@/lib/settings";
 import { initStore, useReady } from "@/lib/store";
 import { ApiError, claimStudent, fetchStatus, joinWithCode, recoverWithSetupCode, syncNow, useLink, type Role } from "@/lib/sync";
@@ -341,17 +342,21 @@ function JoinScreen({ onStudentWithoutData }: { onStudentWithoutData: () => void
           </>
         ) : (
           <CodeForm
-            label="Invite or link code"
+            label={GUARDIAN_INVITE ? "Invite or link code" : "Link code"}
             button="Continue"
             placeholder="ABCD-EFGH"
-            hint="This app is private. The student can make an invite code in Settings, under Devices and sharing."
+            hint={
+              GUARDIAN_INVITE
+                ? "This app is private. The student can make an invite code in Settings, under Devices and sharing."
+                : "This app is private. A link code comes from a device that is already linked, in Settings under Devices and sharing."
+            }
             onSubmit={async (code) => {
               done((await joinWithCode(code)).role);
             }}
           />
         )}
         <button type="button" className="mt-2 min-h-11 text-sm font-bold text-primary underline" onClick={() => setRecovering(!recovering)}>
-          {recovering ? "Use an invite or link code instead" : "No code? Use the setup code"}
+          {recovering ? (GUARDIAN_INVITE ? "Use an invite or link code instead" : "Use a link code instead") : "No code? Use the setup code"}
         </button>
       </Card>
     </main>

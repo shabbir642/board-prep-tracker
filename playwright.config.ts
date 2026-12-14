@@ -24,6 +24,7 @@ export default defineConfig({
     timeout: 300_000,
     reuseExistingServer: false,
     env: {
+      NEXT_PUBLIC_GUARDIAN_INVITE: "1", // the two-device flow links him by invite code
       TURSO_DATABASE_URL: "file:./.data/e2e.db",
       TURSO_AUTH_TOKEN: "",
       SETUP_CODE: "e2e-setup-code",

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button, Card, inputClass } from "@/components/ui";
+import { GUARDIAN_INVITE } from "@/lib/features";
 import {
   ApiError,
   claimStudent,
@@ -276,7 +277,7 @@ export function Devices({ brotherName = "your brother" }: { brotherName?: string
           </button>
         </p>
         <div className="mt-2 space-y-3">
-          {!guardian && <NewCode kind="guardian_invite" button={`Invite ${brotherName}`} explain={`${brotherName} opens this app on his phone and enters this code.`} />}
+          {GUARDIAN_INVITE && !guardian && <NewCode kind="guardian_invite" button={`Invite ${brotherName}`} explain={`${brotherName} opens this app on his phone and enters this code.`} />}
           <NewCode
             kind="student_device"
             button={guardian ? "Make a link code for her tablet" : "Link another device of mine"}
