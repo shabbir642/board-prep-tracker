@@ -37,6 +37,29 @@ export function minutesLabel(min: number): string {
   return m ? `${h} h ${m} m` : `${h} h`;
 }
 
+const CLOCK = new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
+
+/** "8:40 pm", in India time. */
+export function clockLabel(ms: number): string {
+  return CLOCK.format(ms).toLowerCase();
+}
+
+const FIVE_MIN = 5 * 60_000;
+const IST_OFFSET = 5.5 * 3_600_000;
+
+/**
+ * When today's remaining work would end if she started now: the minutes left plus a 10-minute
+ * break for every full hour, rounded to 5 minutes. "late" means past 10:30 pm or into tomorrow,
+ * when a finish time would only add pressure.
+ */
+export function finishEstimate(nowMs: number, minutesLeft: number): { at: number; late: boolean } | null {
+  if (minutesLeft <= 0) return null;
+  const at = Math.ceil((nowMs + (minutesLeft + Math.floor(minutesLeft / 60) * 10) * 60_000) / FIVE_MIN) * FIVE_MIN;
+  const dayOf = (ms: number) => Math.floor((ms + IST_OFFSET) / 86_400_000);
+  const minuteOfDay = Math.floor(((at + IST_OFFSET) % 86_400_000) / 60_000);
+  return { at, late: dayOf(at) !== dayOf(nowMs) || minuteOfDay > 22 * 60 + 30 };
+}
+
 export function plural(n: number, one: string, many = `${one}s`): string {
   return `${n} ${n === 1 ? one : many}`;
 }

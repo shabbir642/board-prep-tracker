@@ -30,6 +30,36 @@ export function onDayChange(fn: () => void): () => void {
   return () => subs.delete(fn);
 }
 
+// The current time to the minute, for "you finish around 8:40 pm". Zero until the page is live.
+let minute = 0;
+const minuteSubs = new Set<() => void>();
+let minuteTimer: ReturnType<typeof setInterval> | undefined;
+
+function tick() {
+  const m = Math.floor(Date.now() / 60_000) * 60_000;
+  if (m === minute) return;
+  minute = m;
+  for (const s of minuteSubs) s();
+}
+
+function onMinute(fn: () => void): () => void {
+  minuteSubs.add(fn);
+  if (!minuteTimer) {
+    minuteTimer = setInterval(tick, 15_000);
+    document.addEventListener("visibilitychange", tick);
+  }
+  queueMicrotask(tick);
+  return () => minuteSubs.delete(fn);
+}
+
+export function useMinute(): number {
+  return useSyncExternalStore(
+    onMinute,
+    () => minute,
+    () => 0,
+  );
+}
+
 export function useToday(): Day {
   return useSyncExternalStore(
     onDayChange,
